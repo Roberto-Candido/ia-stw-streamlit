@@ -254,12 +254,6 @@ def painel_de_auditoria():
             st.warning("Selecione ao menos uma versão do motor.")
             return
         selecionado = dominio.aplicar_filtros(selecionado, {"versoes": versoes_escolhidas})
-    if selecionado[dominio.COL_FICTICIO].any():
-        linhas = selecionado[selecionado[dominio.COL_FICTICIO]]
-        ficticias = sorted({f"{d} ({v.split(' · ')[0]})"
-                            for d, v in zip(linhas[dominio.COL_DIRETRIZ], linhas[dominio.COL_NOME_VERSAO])})
-        st.warning(f"⚠️ **Dados fictícios** em {', '.join(ficticias)}: pacientes inventados a partir dos casos de "
-                   "exemplo das diretrizes, avaliados pelo motor real. Não usar para decisão clínica.")
 
     filtrado = dominio.aplicar_filtros(selecionado, formulario_filtros(selecionado))
     if filtrado.empty:

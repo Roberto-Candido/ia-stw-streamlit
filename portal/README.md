@@ -16,11 +16,13 @@ streamlit run portal/app.py            # da raiz do projeto
 | Variável | Uso |
 |---|---|
 | `PORTAL_USUARIO`, `PORTAL_SENHA_HASH` | login (não há mais usuário e senha fixos no código) |
-| `PORTAL_FONTE_ITU` | motor legado (v1, só ITU) · `mysql` (padrão): lida do banco · `ficticio`: ITU fictícia marcada como v1 |
+| `PORTAL_MOSTRAR_LEGADO` | versão 1 (motor legado, só ITU) no painel e na avaliação · `nao` (padrão): escondida · `sim`: aparece |
+| `PORTAL_FONTE_ITU` | motor legado (v1), só com `PORTAL_MOSTRAR_LEGADO=sim` · `mysql` (padrão): lida do banco · `ficticio`: ITU fictícia marcada como v1 |
 | `PORTAL_FONTE_NOVAS` | motor ia-stw (v2, todas as diretrizes, **inclusive a ITU**) · `ficticio` (padrão): dados fictícios · `mysql`: o que o `publicar_auditorias.py` gravou |
-
-Com o padrão (`mysql` + `ficticio`), a ITU aparece nas duas versões: v1 real do banco e v2 fictícia.
 | `MYSQL_*` | mesmas variáveis e TLS do `publicar_auditorias.py`; o portal só faz `SELECT` |
+
+Com o padrão, o portal mostra só dados fictícios do ia-stw (v2) e não usa banco. Com
+`PORTAL_MOSTRAR_LEGADO=sim`, a ITU aparece nas duas versões: v1 do banco (ou fictícia) e v2.
 
 ## Páginas
 
@@ -97,6 +99,17 @@ Quando os dados reais forem publicados, troque `PORTAL_FONTE_NOVAS=mysql`.
 | `except:` sem tipo e `st.error` dentro da camada de dados | erros específicos, mostrados só na tela |
 | Filtros nas 3 primeiras colunas com < 50 valores (aleatório) | filtros explícitos: diretriz, versão, unidade, andar, topografia, vereditos, datas |
 | Motivo por palavra-chave da justificativa | `MOTIVO_MOTOR` do ia-stw; palavra-chave só nas linhas antigas |
+
+## Implantação no Streamlit (demonstração, dados fictícios)
+
+```sh
+python -m portal.exportar_streamlit ../ia-stw-streamlit
+```
+
+Gera, fora do projeto, um repositório só com o portal, o motor e as regras (sem `.env`, CSVs, relatórios,
+documentos ou extração do Oracle), com `requirements.txt` e `.streamlit/config.toml` próprios. Arquivo
+principal: `portal/app.py`. Nos Secrets do Streamlit: `PORTAL_USUARIO` e `PORTAL_SENHA_HASH` (as variáveis de
+fonte já têm o padrão de dados fictícios sem a v1). Rodar de novo atualiza a pasta, preservando o `.git`.
 
 ## Implantação (Cloud Run)
 
