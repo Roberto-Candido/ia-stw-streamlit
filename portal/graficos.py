@@ -3,12 +3,17 @@ uma figura, ou None quando não há dados para ela."""
 import pandas as pd
 import plotly.graph_objects as go
 
+from portal import estilo
+
 from portal.dominio import (CLASSES, COL_ANDAR, COL_DIRETRIZ, COL_NOME_VERSAO, COL_UNIDADE, CORES_CLASSE,
                             NAO_AVALIADO, NAO_CONFORME, comparaveis)
 
-CORES_UNIDADE = {"UTI": "#EF5350", "ENFERMARIA": "#66BB6A", "PS": "#FFA726", "OUTRO": "#BDBDBD"}
-PALETA = ("#5C6BC0", "#26A69A", "#FFA726", "#EF5350", "#AB47BC", "#8D6E63", "#78909C", "#D4E157")
-LEGENDA = dict(orientation="h", yanchor="bottom", y=-0.25, xanchor="center", x=0.5)
+CORES_UNIDADE = {"UTI": estilo.NAVY, "ENFERMARIA": estilo.AZUL_CLARO, "PS": estilo.TEAL, "OUTRO": estilo.CINZA}
+PALETA = estilo.SERIES
+LEGENDA = dict(orientation="h", yanchor="top", y=-0.04, xanchor="left", x=0)
+# Barras: legenda no topo, alinhada à esquerda, acima da área do gráfico.
+LEGENDA_BARRAS = dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0)
+ROTULO_BARRA = dict(size=11, color=estilo.TEXTO_SUAVE)
 
 
 def pizza(contagem, titulo=None, cores=None):
@@ -18,11 +23,17 @@ def pizza(contagem, titulo=None, cores=None):
         return None
     cores = [(cores or {}).get(c, PALETA[i % len(PALETA)]) for i, c in enumerate(contagem.index)]
     figura = go.Figure(go.Pie(
-        labels=list(contagem.index), values=list(contagem.values), marker=dict(colors=cores),
-        textinfo="label+percent", pull=[0.02] * len(contagem), sort=False,
+        labels=list(contagem.index), values=list(contagem.values), hole=0.62, sort=False,
+        marker=dict(colors=cores, line=dict(color="#FFFFFF", width=3)),
+        texttemplate=[("%{percent}" if v / contagem.sum() >= 0.05 else "") for v in contagem.values],
+        textposition="outside", textfont=dict(size=12, color=estilo.TEXTO_SUAVE), automargin=True,
         hovertemplate="<b>%{label}</b><br>Quantidade: %{value}<br>Percentual: %{percent}<extra></extra>"))
-    figura.update_layout(title=dict(text=titulo, x=0.5, xanchor="center") if titulo else None,
-                         legend=LEGENDA, height=420, margin=dict(t=50 if titulo else 10, b=70, l=30, r=30))
+    figura.update_layout(title=dict(text=titulo) if titulo else None, legend=LEGENDA, height=estilo.ALTURA_ROSCA,
+                         margin=dict(t=24, b=8, l=24, r=24),
+                         annotations=[dict(text=f"<b>{int(contagem.sum())}</b><br><span style='font-size:11px;"
+                                                f"color:{estilo.TEXTO_FRACO}'>casos</span>",
+                                           x=0.5, y=0.5, showarrow=False,
+                                           font=dict(size=26, family=estilo.FONTE, color=estilo.TEXTO))])
     return figura
 
 
@@ -33,8 +44,9 @@ def barras_empilhadas(tabela, titulo, cores, eixo_x):
     figura = go.Figure([go.Bar(name=str(serie), x=[str(i) for i in tabela.index], y=tabela[serie],
                                marker=dict(color=cores.get(serie)))
                         for serie in tabela.columns])
-    figura.update_layout(title=dict(text=titulo, x=0.5, xanchor="center"), barmode="stack", legend=LEGENDA,
-                         xaxis_title=eixo_x, yaxis_title="Casos", height=430, margin=dict(t=50, b=90, l=50, r=30))
+    figura.update_layout(title=dict(text=titulo), barmode="stack", legend=LEGENDA_BARRAS,
+                         xaxis_title=eixo_x, yaxis_title="Casos", height=estilo.ALTURA_BARRAS,
+                         margin=dict(t=36, b=8, l=8, r=8))
     return figura
 
 
@@ -86,7 +98,7 @@ def sepse_por_unidade(df):
         return None
     base = df[df[COL_UNIDADE].notna()]
     tabela = pd.crosstab(base[COL_UNIDADE], base["_SEPSE"].map({True: "Com sepse", False: "Sem sepse"}))
-    return barras_empilhadas(tabela, "Sepse por tipo de unidade", {"Com sepse": "#FF6B6B", "Sem sepse": "#4ECDC4"},
+    return barras_empilhadas(tabela, "Sepse por tipo de unidade", {"Com sepse": estilo.VERMELHO, "Sem sepse": estilo.TEAL},
                              "Tipo de unidade")
 
 
@@ -97,9 +109,10 @@ def casos_por_unidade(df):
     if contagem.empty:
         return None
     figura = go.Figure(go.Bar(x=list(contagem.index), y=list(contagem.values), text=list(contagem.values),
-                              marker=dict(color=[CORES_UNIDADE.get(u, "#BDBDBD") for u in contagem.index])))
-    figura.update_layout(title=dict(text="Casos por tipo de unidade", x=0.5, xanchor="center"),
-                         yaxis_title="Casos", height=400, margin=dict(t=50, b=50, l=50, r=30))
+                              marker=dict(color=[CORES_UNIDADE.get(u, estilo.CINZA) for u in contagem.index]),
+                              textposition="outside", cliponaxis=False, textfont=ROTULO_BARRA))
+    figura.update_layout(title=dict(text="Casos por tipo de unidade"),
+                         yaxis_title="Casos", height=estilo.ALTURA_BARRAS, margin=dict(t=36, b=8, l=8, r=8))
     return figura
 
 
@@ -110,7 +123,8 @@ def casos_por_andar(df):
     if contagem.empty:
         return None
     figura = go.Figure(go.Bar(x=[f"{a}º andar" for a in contagem.index], y=list(contagem.values),
-                              text=list(contagem.values), marker=dict(color="#42A5F5")))
-    figura.update_layout(title=dict(text="Casos por andar", x=0.5, xanchor="center"),
-                         yaxis_title="Casos", height=400, margin=dict(t=50, b=50, l=50, r=30))
+                              text=list(contagem.values), marker=dict(color=estilo.AZUL_CLARO),
+                              textposition="outside", cliponaxis=False, textfont=ROTULO_BARRA))
+    figura.update_layout(title=dict(text="Casos por andar"),
+                         yaxis_title="Casos", height=estilo.ALTURA_BARRAS, margin=dict(t=36, b=8, l=8, r=8))
     return figura

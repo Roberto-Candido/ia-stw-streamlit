@@ -43,13 +43,13 @@ OCULTAS = {"CRITERIO_CONFORMIDADE", "AVALIACAO_AUDITOR", "TEM_SEPSE", "_MOTIVO_A
 COL_VERSAO_EXIBIDA = "_VERSAO"
 
 ESTILO_VEREDITO = {
-    CONFORME: "background-color: #E8F5E9; color: #1B5E20; font-weight: bold",
-    PARCIAL: "background-color: #FFF8E1; color: #E65100; font-weight: bold",
-    NAO_CONFORME: "background-color: #FFEBEE; color: #B71C1C; font-weight: bold",
+    CONFORME: "background-color: #E6F4EE; color: #1E6E54; font-weight: 600",
+    PARCIAL: "background-color: #FDF3E1; color: #A86A12; font-weight: 600",
+    NAO_CONFORME: "background-color: #FBE9E8; color: #A8322E; font-weight: 600",
 }
-ESTILO_UNIDADE = {"UTI": "background-color: #FFF3E0; color: #E65100; font-weight: bold",
-                  "ENFERMARIA": "background-color: #E1F5FE; color: #01579B",
-                  "PS": "background-color: #FCE4EC; color: #880E4F"}
+ESTILO_UNIDADE = {"UTI": "background-color: #E4E9F6; color: #293F91; font-weight: 600",
+                  "ENFERMARIA": "background-color: #EAF1FB; color: #1C55AA",
+                  "PS": "background-color: #E8F4F5; color: #2E8C93"}
 
 
 def montar(df, todas_as_colunas=False):
@@ -81,7 +81,7 @@ def estilizar(tabela):
         if coluna in tabela:
             estilo = estilo.map(lambda v: ESTILO_VEREDITO.get(v, ""), subset=[coluna])
     if NOMES["_SEPSE"] in tabela:
-        estilo = estilo.map(lambda v: "background-color: #FFEBEE; color: #D32F2F; font-weight: bold"
+        estilo = estilo.map(lambda v: "background-color: #FBE9E8; color: #A8322E; font-weight: 600"
                             if v == "SIM" else "", subset=[NOMES["_SEPSE"]])
     if NOMES["TIPO_UNIDADE_CATEGORIA"] in tabela:
         estilo = estilo.map(lambda v: ESTILO_UNIDADE.get(v, ""), subset=[NOMES["TIPO_UNIDADE_CATEGORIA"]])
@@ -100,7 +100,7 @@ def para_excel(tabela):
         tabela.to_excel(escritor, index=False, sheet_name="Auditoria")
         planilha = escritor.sheets["Auditoria"]
         for celula in planilha[1]:
-            celula.fill = PatternFill(start_color="366092", end_color="366092", fill_type="solid")
+            celula.fill = PatternFill(start_color="293F91", end_color="293F91", fill_type="solid")
             celula.font = Font(bold=True, color="FFFFFF")
             celula.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
         for coluna in planilha.columns:

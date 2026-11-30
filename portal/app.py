@@ -17,14 +17,15 @@ import streamlit as st  # noqa: E402
 from dotenv import load_dotenv  # noqa: E402
 from pymysql import MySQLError  # noqa: E402
 
-from portal import dominio, fontes, graficos, pagina_avaliacao, tabela  # noqa: E402
+from portal import dominio, estilo, fontes, graficos, pagina_avaliacao, tabela  # noqa: E402
 from portal.autenticacao import ConfiguracaoLoginAusente, autenticar  # noqa: E402
 from portal.dominio import CLASSES, NAO_AVALIADO, percentual  # noqa: E402
 from src.motor.diretrizes import POR_CHAVE  # noqa: E402
 from src.publicacao.repositorio_mysql import ConfiguracaoBancoAusente  # noqa: E402
 
 load_dotenv(RAIZ / ".env")
-st.set_page_config(page_title="CCIH Auditoria", page_icon="⚕️", layout="wide")
+st.set_page_config(page_title="CCIH Auditoria · Clarity", page_icon=str(estilo.LOGO), layout="wide")
+estilo.aplicar()
 
 TODAS = "Todas as diretrizes"
 DIRETRIZ_PADRAO = "ITU"
@@ -37,13 +38,15 @@ ERROS_DE_CARGA = (MySQLError, ConfiguracaoBancoAusente, fontes.FonteInvalida, OS
 def login():
     if st.session_state.get("autenticado"):
         return True
-    _, centro, _ = st.columns([1, 2, 1])
-    with centro:
-        st.title("🔐 Login de acesso")
-        with st.form("login"):
-            usuario = st.text_input("Usuário")
-            senha = st.text_input("Senha", type="password")
-            if st.form_submit_button("Entrar", width="stretch"):
+    hero, formulario = st.columns([1.15, 1], gap="large", vertical_alignment="center")
+    with hero:
+        estilo.hero_login()
+    with formulario, estilo.cartao("login"):
+        estilo.cabecalho_login()
+        with st.form("login", border=False):
+            usuario = st.text_input("Usuário", placeholder="Seu usuário", icon=":material/person:")
+            senha = st.text_input("Senha", type="password", placeholder="Sua senha", icon=":material/key:")
+            if st.form_submit_button("Entrar", type="primary", icon=":material/login:", width="stretch"):
                 try:
                     ok = autenticar(usuario, senha)
                 except ConfiguracaoLoginAusente as erro:
@@ -71,14 +74,15 @@ def nome_da_diretriz(chave):
 # ─── Barra lateral e filtros ──────────────────────────────────────────────────
 
 def barra_do_usuario():
-    st.sidebar.title(f"👋 {st.session_state.get('usuario', '')}")
-    if st.sidebar.button("🚪 Sair", width="stretch"):
+    st.logo(str(estilo.LOGO), size="large")
+    estilo.usuario_lateral(st.session_state.get("usuario", ""))
+    if st.sidebar.button("Sair", icon=":material/logout:", width="stretch"):
         st.session_state.clear()
         st.rerun()
 
 
 def barra_lateral(df):
-    if st.sidebar.button("🔄 Atualizar dados", width="stretch"):
+    if st.sidebar.button("Atualizar dados", icon=":material/refresh:", width="stretch"):
         carregar_dados.clear()
         st.rerun()
 
@@ -86,7 +90,7 @@ def barra_lateral(df):
     opcoes = [TODAS, *diretrizes]
     padrao = opcoes.index(DIRETRIZ_PADRAO) if DIRETRIZ_PADRAO in opcoes else 0
     st.sidebar.markdown("---")
-    escolha = st.sidebar.selectbox("📋 Diretriz", opcoes, index=padrao,
+    escolha = st.sidebar.selectbox(":material/menu_book: Diretriz", opcoes, index=padrao,
                                    format_func=lambda c: c if c == TODAS else nome_da_diretriz(c))
 
     configuracao = fontes.configuracao()
@@ -106,116 +110,132 @@ def opcoes(df, coluna):
 
 def formulario_filtros(df):
     """Filtros aplicados só ao enviar o formulário; devolve o dicionário para dominio.aplicar_filtros."""
-    with st.expander("🔍 Filtros", expanded=False):
-        with st.form("filtros"):
+    with st.expander("Filtros", icon=":material/filter_alt:", expanded=False):
+        with st.form("filtros", border=False):
             c1, c2, c3 = st.columns(3)
-            c1.text_input("👤 Nome do paciente", key="filtro_nome")
-            c2.text_input("🔢 Atendimento ou código do paciente", key="filtro_codigo")
-            c3.selectbox("🦠 Sepse", ["Todos", "Com sepse", "Sem sepse"], key="filtro_sepse")
-            c1.multiselect("🏨 Tipo de unidade", opcoes(df, dominio.COL_UNIDADE), key="filtro_unidades")
+            c1.text_input(":material/person: Nome do paciente", key="filtro_nome")
+            c2.text_input(":material/tag: Atendimento ou código do paciente", key="filtro_codigo")
+            c3.selectbox(":material/coronavirus: Sepse", ["Todos", "Com sepse", "Sem sepse"], key="filtro_sepse")
+            c1.multiselect(":material/local_hospital: Tipo de unidade", opcoes(df, dominio.COL_UNIDADE), key="filtro_unidades", placeholder="Selecione")
             andares = [int(a) for a in opcoes(df, dominio.COL_ANDAR)]
-            c2.multiselect("🏢 Andar", andares, format_func=lambda a: f"{a}º andar", key="filtro_andares")
-            c3.multiselect("🔬 Topografia", opcoes(df, dominio.COL_TOPOGRAFIA), key="filtro_topografias")
-            c1.multiselect("🤖 Avaliação do motor", [*CLASSES, NAO_AVALIADO], key="filtro_vereditos_ia")
-            c2.multiselect("👨‍⚕️ Avaliação do auditor", [*CLASSES, NAO_AVALIADO], key="filtro_vereditos_auditor")
-            c1.date_input("📅 Atendimento de", value=None, format="DD/MM/YYYY", key="filtro_data_inicio")
-            c2.date_input("📅 Atendimento até", value=None, format="DD/MM/YYYY", key="filtro_data_fim")
+            c2.multiselect(":material/apartment: Andar", andares, format_func=lambda a: f"{a}º andar", key="filtro_andares", placeholder="Selecione")
+            c3.multiselect(":material/biotech: Topografia", opcoes(df, dominio.COL_TOPOGRAFIA), key="filtro_topografias", placeholder="Selecione")
+            c1.multiselect(":material/smart_toy: Avaliação do motor", [*CLASSES, NAO_AVALIADO], key="filtro_vereditos_ia", placeholder="Selecione")
+            c2.multiselect(":material/clinical_notes: Avaliação do auditor", [*CLASSES, NAO_AVALIADO], key="filtro_vereditos_auditor", placeholder="Selecione")
+            c1.date_input(":material/calendar_month: Atendimento de", value=None, format="DD/MM/YYYY", key="filtro_data_inicio")
+            c2.date_input(":material/event: Atendimento até", value=None, format="DD/MM/YYYY", key="filtro_data_fim")
             aplicar, limpar = st.columns(2)
-            aplicar.form_submit_button("✅ Aplicar filtros", type="primary", width="stretch")
-            limpar.form_submit_button("🗑️ Limpar filtros", on_click=limpar_filtros, width="stretch")
+            aplicar.form_submit_button("Aplicar filtros", type="primary", icon=":material/check:", width="stretch")
+            limpar.form_submit_button("Limpar filtros", icon=":material/close:", on_click=limpar_filtros, width="stretch")
     return {k.removeprefix(PREFIXO_FILTRO): v for k, v in st.session_state.items() if k.startswith(PREFIXO_FILTRO)}
 
 
 # ─── Painel ───────────────────────────────────────────────────────────────────
 
-def mostrar(figura, mensagem_vazia):
-    if figura is None:
-        st.info(mensagem_vazia)
-    else:
-        st.plotly_chart(figura, width="stretch")
+def mostrar(figura, mensagem_vazia, chave, rotulo=None, icone="bar_chart"):
+    """Gráfico dentro de um cartão. O título do gráfico (ou `rotulo`) vai para o cabeçalho do cartão, para que
+    todos os cartões tenham o mesmo padrão de título."""
+    if figura is not None and figura.layout.title.text:
+        rotulo = rotulo or figura.layout.title.text
+        figura.update_layout(title=None)
+    with estilo.cartao(chave):
+        if rotulo:
+            estilo.rotulo_cartao(rotulo, icone)
+        if figura is None:
+            st.info(mensagem_vazia, icon=":material/info:")
+        else:
+            st.plotly_chart(figura, width="stretch", theme=None, config={"displaylogo": False})
 
 
 def metricas(df):
     resumo = dominio.resumo_convergencia(df)
     total, base = resumo["total"], resumo["comparaveis"]
     colunas = st.columns(5)
-    colunas[0].metric("📊 Casos", total)
-    colunas[1].metric("⚖️ Avaliados pelos dois", percentual(base, total),
+    colunas[0].metric(":material/assignment: Casos", total)
+    colunas[1].metric(":material/balance: Avaliados pelos dois", percentual(base, total),
                       help="Casos com veredito do motor e do auditor; só eles entram na convergência.")
-    colunas[2].metric("✅ Convergentes", percentual(resumo["convergentes"], base))
-    colunas[3].metric("❌ Divergentes", percentual(resumo["divergentes"], base))
-    colunas[4].metric("🦠 Com sepse", percentual(resumo["sepse"], total))
+    colunas[2].metric(":material/check_circle: Convergentes", percentual(resumo["convergentes"], base))
+    colunas[3].metric(":material/cancel: Divergentes", percentual(resumo["divergentes"], base))
+    colunas[4].metric(":material/coronavirus: Com sepse", percentual(resumo["sepse"], total))
 
-    st.markdown("#### Convergência entre motor e auditor, por classificação")
+    estilo.secao("Convergência entre motor e auditor", "fact_check", "Percentual por classificação")
     colunas = st.columns(3)
-    for coluna, classe, icone in zip(colunas, CLASSES, ("🟢", "🟡", "🔴")):
-        coluna.metric(f"{icone} {classe}", percentual(resumo["por_classe"][classe], base))
+    for coluna, classe, (icone, chave) in zip(colunas, CLASSES, (("verified", "conforme"), ("error", "parcial"),
+                                                                ("dangerous", "nao-conforme"))):
+        with coluna.container(key=f"kpi-{chave}"):
+            st.metric(f":material/{icone}: {classe}", percentual(resumo["por_classe"][classe], base))
     return resumo
 
 
 def versoes_do_motor(df):
     """Comparação entre as versões do motor, só quando os dados exibidos têm mais de uma."""
-    st.subheader("⚙️ Versões do motor de regras")
-    st.dataframe(dominio.resumo_por_versao(df), hide_index=True, width="stretch")
-    mostrar(graficos.conformidade_por_versao(df), "Sem vereditos do motor para comparar versões.")
+    estilo.secao("Versões do motor de regras", "settings")
+    with estilo.cartao("versoes"):
+        st.dataframe(dominio.resumo_por_versao(df), hide_index=True, width="stretch")
+    mostrar(graficos.conformidade_por_versao(df), "Sem vereditos do motor para comparar versões.", "grafico-versoes", icone="stacked_bar_chart")
 
 
 def painel(df, varias_diretrizes):
     resumo = metricas(df)
-    st.markdown("---")
 
     if len(dominio.versoes(df)) > 1:
         versoes_do_motor(df)
 
     if varias_diretrizes:
-        mostrar(graficos.conformidade_por_diretriz(df), "Sem vereditos do motor para comparar diretrizes.")
+        estilo.secao("Comparativo entre diretrizes", "stacked_bar_chart")
+        mostrar(graficos.conformidade_por_diretriz(df), "Sem vereditos do motor para comparar diretrizes.",
+                "diretrizes", icone="stacked_bar_chart")
 
-    st.subheader("📊 Parecer do motor e do auditor")
+    estilo.secao("Parecer do motor e do auditor", "donut_large", "Distribuição dos vereditos")
     esquerda, direita = st.columns(2)
     with esquerda:
-        st.markdown("##### 🤖 Motor")
-        mostrar(graficos.distribuicao_vereditos(df, "_IA"), "Sem vereditos do motor.")
+        mostrar(graficos.distribuicao_vereditos(df, "_IA"), "Sem vereditos do motor.", "parecer-motor",
+                "Motor de regras", "smart_toy")
     with direita:
-        st.markdown("##### 👨‍⚕️ Auditor")
-        mostrar(graficos.distribuicao_vereditos(df, "_AUDITOR"), "Sem pareceres do auditor.")
+        mostrar(graficos.distribuicao_vereditos(df, "_AUDITOR"), "Sem pareceres do auditor.", "parecer-auditor",
+                "Auditor", "clinical_notes")
 
-    st.subheader("🔎 Convergência e divergência")
+    estilo.secao("Convergência e divergência", "compare_arrows")
     esquerda, direita = st.columns(2)
     with esquerda:
-        mostrar(graficos.convergencia_por_classe(resumo), "Nenhum caso convergente.")
+        mostrar(graficos.convergencia_por_classe(resumo), "Nenhum caso convergente.", "convergencia", icone="check_circle")
     with direita:
-        mostrar(graficos.motivos_divergencia(df), "Nenhuma divergência.")
+        mostrar(graficos.motivos_divergencia(df), "Nenhuma divergência.", "divergencia", icone="cancel")
 
-    st.subheader("❌ Motivos de não conformidade")
+    estilo.secao("Motivos de não conformidade", "report")
     esquerda, direita = st.columns(2)
     with esquerda:
-        st.markdown("##### 🤖 Motor")
-        mostrar(graficos.motivos_motor(df), "Sem não conformidades do motor.")
+        mostrar(graficos.motivos_motor(df), "Sem não conformidades do motor.", "motivos-motor",
+                "Motor de regras", "smart_toy")
     with direita:
-        st.markdown("##### 👨‍⚕️ Auditor")
-        mostrar(graficos.motivos_auditor(df), "Sem não conformidades do auditor.")
+        mostrar(graficos.motivos_auditor(df), "Sem não conformidades do auditor.", "motivos-auditor",
+                "Auditor", "clinical_notes")
 
-    st.subheader("🏥 Local de internação")
+    estilo.secao("Local de internação", "local_hospital")
     esquerda, direita = st.columns(2)
     with esquerda:
-        mostrar(graficos.casos_por_unidade(df), "Sem dados de tipo de unidade.")
-        mostrar(graficos.conformidade_por_unidade(df), "Sem dados de conformidade por unidade.")
+        mostrar(graficos.casos_por_unidade(df), "Sem dados de tipo de unidade.", "casos-unidade", icone="local_hospital")
+        mostrar(graficos.conformidade_por_unidade(df), "Sem dados de conformidade por unidade.",
+                "conformidade-unidade", icone="fact_check")
     with direita:
-        mostrar(graficos.casos_por_andar(df), "Sem dados de andar.")
-        mostrar(graficos.sepse_por_unidade(df), "Sem dados de sepse por unidade.")
+        mostrar(graficos.casos_por_andar(df), "Sem dados de andar.", "casos-andar", icone="apartment")
+        mostrar(graficos.sepse_por_unidade(df), "Sem dados de sepse por unidade.", "sepse-unidade", icone="coronavirus")
 
 
 def registros(df):
-    st.markdown("---")
-    cabecalho, todas, csv, excel = st.columns([3, 1, 1, 1])
-    cabecalho.markdown(f"### 📄 Registros ({len(df)})")
-    todas_as_colunas = todas.checkbox("Todas as colunas")
+    cabecalho, todas, csv, excel = st.columns([3, 1, 1, 1], vertical_alignment="bottom")
+    with cabecalho:
+        estilo.secao(f"Registros ({len(df)})", "table_view")
+    todas_as_colunas = todas.toggle("Todas as colunas")
     exibida = tabela.montar(df, todas_as_colunas)
     sufixo = datetime.now().strftime("%d%m%Y_%H%M")
-    csv.download_button("📥 CSV", tabela.para_csv(exibida), f"auditoria_{sufixo}.csv", "text/csv", width="stretch")
-    excel.download_button("📥 Excel", tabela.para_excel(exibida), f"auditoria_{sufixo}.xlsx",
-                          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", width="stretch")
-    st.dataframe(tabela.estilizar(exibida), width="stretch", height=600)
+    csv.download_button("CSV", tabela.para_csv(exibida), f"auditoria_{sufixo}.csv", "text/csv",
+                        icon=":material/download:", width="stretch")
+    excel.download_button("Excel", tabela.para_excel(exibida), f"auditoria_{sufixo}.xlsx",
+                          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                          icon=":material/table_chart:", width="stretch")
+    with estilo.cartao("registros"):
+        st.dataframe(tabela.estilizar(exibida), width="stretch", height=600)
 
 
 def seletor_de_versao(versoes, diretrizes):
@@ -224,7 +244,7 @@ def seletor_de_versao(versoes, diretrizes):
     if len(versoes) < 2:
         return versoes
     return st.segmented_control(
-        "⚙️ Versão do motor", versoes, selection_mode="multi", default=versoes, format_func=dominio.nome_versao,
+        ":material/tune: Versão do motor", versoes, selection_mode="multi", default=versoes, format_func=dominio.nome_versao,
         key=f"versoes_{'_'.join(map(str, diretrizes))}_{'_'.join(map(str, versoes))}",
         help="Clique para mostrar ou esconder os registros de cada versão do motor de regras.")
 
@@ -244,9 +264,10 @@ def painel_de_auditoria():
         return
 
     diretrizes = barra_lateral(df)
-    st.title("🏥 CCIH — Auditoria de antimicrobianos")
-    st.caption(TODAS if len(diretrizes) > 1 else nome_da_diretriz(diretrizes[0]))
     selecionado = df[df[dominio.COL_DIRETRIZ].isin(diretrizes)]
+    estilo.cabecalho("Auditoria de antimicrobianos",
+                     TODAS if len(diretrizes) > 1 else nome_da_diretriz(diretrizes[0]), "monitoring",
+                     chips=(("calendar_today", datetime.now().strftime("%d/%m/%Y")),))
     versoes = dominio.versoes(selecionado)
     versoes_escolhidas = seletor_de_versao(versoes, diretrizes)
     if len(versoes) > 1:
@@ -261,9 +282,9 @@ def painel_de_auditoria():
         return
     versoes = dominio.versoes(filtrado)
     if len(versoes) > 1:
-        st.info("⚙️ Estes registros foram avaliados por mais de uma versão do motor: "
+        st.info("Estes registros foram avaliados por mais de uma versão do motor: "
                 + " · ".join(f"**{dominio.nome_versao(v)}**" for v in versoes)
-                + ". A comparação está logo abaixo das métricas e a versão aparece em cada registro.")
+                + ". A comparação está logo abaixo das métricas e a versão aparece em cada registro.", icon=":material/tune:")
     painel(filtrado, len(diretrizes) > 1)
     registros(filtrado)
 
@@ -273,8 +294,8 @@ def main():
         return
     barra_do_usuario()
     pagina = st.navigation([
-        st.Page(painel_de_auditoria, title="Painel de auditoria", icon="📊", default=True),
-        st.Page(pagina_avaliacao.mostrar, title="Avaliar prescrição", icon="🩺", url_path="avaliar"),
+        st.Page(painel_de_auditoria, title="Painel de auditoria", icon=":material/dashboard:", default=True),
+        st.Page(pagina_avaliacao.mostrar, title="Avaliar prescrição", icon=":material/stethoscope:", url_path="avaliar"),
     ])
     pagina.run()
 

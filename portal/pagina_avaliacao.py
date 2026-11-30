@@ -17,7 +17,7 @@ import zlib
 
 import streamlit as st
 
-from portal import fontes, simulador, simulador_legado
+from portal import estilo, fontes, simulador, simulador_legado
 from portal.dominio import CORES_CLASSE, nome_versao, padronizar_veredito
 from src.motor import avaliacao
 from src.motor.diretrizes import DIRETRIZES
@@ -29,8 +29,8 @@ VIAS = ("EV - ENDOVENOSA", "VO - ORAL", "IM - INTRAMUSCULAR", "SNE - SONDA NASOE
 ROTULO_POSOLOGIA = {"dose_em_g": "Dose", "frequência": "Frequência", "duração": "Duração", "via": "Via"}
 SIM, NAO = "Sim", "Não"
 MENSAGEM_SEM_REGRA = "As regras desta versão do motor não cobrem este quadro clínico."
-ICONE_STATUS = {avaliacao.CONFORME: "🟢", avaliacao.PARCIALMENTE_CONFORME: "🟡", avaliacao.NAO_CONFORME: "🔴",
-                avaliacao.AVALIACAO_MEDICA: "🩺"}
+ICONE_STATUS = {avaliacao.CONFORME: "verified", avaliacao.PARCIALMENTE_CONFORME: "error",
+                avaliacao.NAO_CONFORME: "dangerous", avaliacao.AVALIACAO_MEDICA: "stethoscope"}
 DESCRICAO_VERSAO = {
     VERSAO_MOTOR: "Avalia a escolha do antibiótico e, quando a diretriz define, dose, frequência, duração e via.",
     VERSAO_LEGADO: "Regras de ITU do motor legado. Avalia só a escolha do antibiótico, sem posologia.",
@@ -46,9 +46,10 @@ def versoes_disponiveis(diretriz, ambiente=None):
 
 
 def mostrar():
-    st.title("🩺 Avaliar prescrição")
-    st.caption("Os dados digitados **não são gravados**. Não informe nome nem documentos do paciente.")
-    diretriz = st.selectbox("📋 Diretriz", DIRETRIZES, format_func=lambda d: d.nome, key="aval_diretriz")
+    estilo.cabecalho("Avaliar prescrição", "Informe a prescrição e o quadro clínico e veja o veredito do motor.",
+                     "stethoscope", chips=(("lock", "Nada é gravado"),))
+    st.caption(":material/shield: Os dados digitados **não são gravados**. Não informe nome nem documentos do paciente.")
+    diretriz = st.selectbox(":material/menu_book: Diretriz", DIRETRIZES, format_func=lambda d: d.nome, key="aval_diretriz")
     versao = _seletor_de_versao(diretriz)
     if versao == VERSAO_LEGADO:
         _avaliar_no_legado()
@@ -61,7 +62,7 @@ def _seletor_de_versao(diretriz):
     versoes = versoes_disponiveis(diretriz)
     if len(versoes) == 1:
         return versoes[0]
-    versao = st.segmented_control("⚙️ Versão do motor", versoes, default=VERSAO_MOTOR, format_func=nome_versao,
+    versao = st.segmented_control(":material/tune: Versão do motor", versoes, default=VERSAO_MOTOR, format_func=nome_versao,
                                   key=f"aval_versao_{diretriz.chave}") or VERSAO_MOTOR
     st.caption(DESCRICAO_VERSAO[versao])
     return versao
@@ -72,7 +73,7 @@ def _seletor_de_versao(diretriz):
 def _avaliar_no_ia_stw(diretriz):
     prefixo = f"aval_{diretriz.chave}"
 
-    st.subheader("1. Prescrição")
+    estilo.etapa(1, "Prescrição")
     sugeridos = simulador.antibioticos_da_diretriz(diretriz.regras)
     nomes = _antibioticos(sugeridos, _antibioticos_de_todas_as_diretrizes(), f"{prefixo}_antibioticos")
     obrigatorios = simulador.posologia_avaliada(diretriz.regras) if diretriz.avaliar_posologia else ()
@@ -83,7 +84,7 @@ def _avaliar_no_ia_stw(diretriz):
     if not _prescricao_completa(nomes, simulador.posologia_pendente(itens, obrigatorios)):
         return
 
-    st.subheader("2. Quadro clínico")
+    estilo.etapa(2, "Quadro clínico")
     respostas, folha, pendente = _quadro_clinico(diretriz, prefixo)
     paciente = simulador.montar_paciente(respostas, itens)
     if not _verificar(pendente, paciente, prefixo):
@@ -133,14 +134,14 @@ def _quadro_clinico(diretriz, prefixo):
 def _avaliar_no_legado():
     prefixo = "aval_legado"
 
-    st.subheader("1. Prescrição")
+    estilo.etapa(1, "Prescrição")
     nomes = _antibioticos(simulador_legado.antibioticos_sugeridos(), _antibioticos_de_todas_as_diretrizes(),
                           f"{prefixo}_antibioticos")
     st.caption("O motor legado avalia só a escolha do antibiótico, sem posologia.")
     if not _prescricao_completa(nomes, {}):
         return
 
-    st.subheader("2. Quadro clínico")
+    estilo.etapa(2, "Quadro clínico")
     respostas, pendente = {}, False
     while (pergunta := simulador_legado.proxima_pergunta(respostas)) is not None:
         valor = _widget(pergunta, prefixo, simulador_legado.ROTULOS.get(pergunta.campo))
@@ -178,13 +179,12 @@ def _prescricao_completa(nomes, pendentes):
 def _verificar(pendente, dados, prefixo):
     """Botão "Verificar conformidade", habilitado só com o quadro clínico respondido.
     True enquanto os dados forem os mesmos da última verificação: mudou algo, é preciso verificar de novo."""
-    st.markdown("---")
-    st.subheader("3. Resultado")
+    estilo.etapa(3, "Resultado")
     if pendente:
         st.info("Responda o quadro clínico para liberar a verificação.")
     assinatura = json.dumps(dados, ensure_ascii=False, sort_keys=True, default=str)
     chave = f"{prefixo}_verificado"
-    if st.button("✅ Verificar conformidade", type="primary", disabled=pendente, key=f"{prefixo}_verificar"):
+    if st.button("Verificar conformidade", type="primary", icon=":material/task_alt:", disabled=pendente, key=f"{prefixo}_verificar"):
         st.session_state[chave] = assinatura
     verificado = not pendente and st.session_state.get(chave) == assinatura
     if not pendente and not verificado and chave in st.session_state:
@@ -213,7 +213,7 @@ def _widget(pergunta, prefixo, rotulo=None):
 
 def _antibioticos(sugeridos, outros, chave):
     """Antibióticos prescritos: primeiro os citados pelas regras da versão escolhida."""
-    return st.multiselect("💊 Antibióticos prescritos", [*sugeridos, *sorted(set(outros) - set(sugeridos))],
+    return st.multiselect(":material/medication: Antibióticos prescritos", [*sugeridos, *sorted(set(outros) - set(sugeridos))],
                           key=chave, placeholder="Digite ou escolha", accept_new_options=True,
                           help="Os primeiros da lista são os citados nas regras.")
 
@@ -245,22 +245,19 @@ def _posologia(nomes, prefixo, obrigatorios):
 
 
 def _recomendacao(linhas):
-    with st.expander("📖 O que a diretriz recomenda neste cenário", expanded=True):
+    with st.expander("O que a diretriz recomenda neste cenário", icon=":material/menu_book:", expanded=True):
         st.markdown("\n".join(f"- {linha}" for linha in linhas))
 
 
 def _resultado(resultado, mensagens):
     status = resultado.status
-    cor = CORES_CLASSE.get(padronizar_veredito(status), "#BDBDBD")
-    icone = ICONE_STATUS.get(status, "⚪")
-    motivo = f" — {resultado.motivo}" if resultado.motivo else ""
-    st.markdown(f"<div style='border-left: 8px solid {cor}; padding: 0.6rem 1rem; font-size: 1.3rem;'>"
-                f"{icone} <b>{status}</b>{motivo}</div>", unsafe_allow_html=True)
+    cor = CORES_CLASSE.get(padronizar_veredito(status), estilo.AZUL)
+    estilo.resultado(status, resultado.motivo, cor, ICONE_STATUS.get(status, "help"))
     st.write(mensagens.get(status, MENSAGEM_SEM_REGRA))
     if resultado.detalhes:
         st.markdown("\n".join(f"- {linha.lstrip('• ').strip()}" for linha in resultado.detalhes if linha.strip()))
 
 
 def _dados_enviados(dados):
-    with st.expander("🔧 Dados enviados ao motor"):
+    with st.expander("Dados enviados ao motor", icon=":material/data_object:"):
         st.code(json.dumps(dados, ensure_ascii=False, indent=2), language="json")

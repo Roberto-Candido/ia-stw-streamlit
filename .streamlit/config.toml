@@ -5,5 +5,24 @@ enableXsrfProtection = true
 [browser]
 gatherUsageStats = false
 
+[client]
+toolbarMode = "minimal"
+
 [theme]
 base = "light"
+primaryColor = "#1C55AA"
+backgroundColor = "#F5F7FB"
+secondaryBackgroundColor = "#F1F4F9"
+textColor = "#18223A"
+borderColor = "#E4E9F1"
+baseRadius = "0.5rem"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+showSidebarBorder = false
+
+[theme.sidebar]
+backgroundColor = "#1B2E6B"
+secondaryBackgroundColor = "#24387A"
+textColor = "#E8EEF9"
+primaryColor = "#7DBDC2"
+borderColor = "#3A5AA8"
