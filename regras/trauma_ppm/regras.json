@@ -1,0 +1,889 @@
+{
+  "_diretriz": "Novo Manual de trauma, pele e partes moles — Terapia antimicrobiana no trauma, infecções intra-abdominais, pele e partes moles (HB/IGESDF), seções 5.1 a 5.4",
+  "_observacao": "A condição clínica é derivada do texto livre de 'Diagnóstico resposta' (src/jobs/adaptador_trauma_ppm.py). Cada condição aceita a 1ª ou a 2ª opção da diretriz; antimicrobianos extras não são penalizados. Dose por peso (gentamicina 5 mg/kg, vancomicina) e cefazolina com ataque de 2 g validam só presença/intervalo. A duração ('_duracao') é informativa e não é validada. Pé diabético tem protocolo próprio.",
+  "_observacao_idade": "As doses da diretriz são de adulto; pacientes pediátricos não são avaliados.",
+  "range_branching_field": "IDADE",
+  "ranges": [
+    {
+      "condition": ">=18",
+      "branch": {
+        "branching_field": "Condição clínica (Trauma/PPM)",
+        "values": {
+          "FERIMENTO DE ALTO RISCO": {
+            "_secao_diretriz": "5.1 — trauma superficial, ferimento de alto risco (baixo risco: antibiótico não recomendado)",
+            "_duracao": "7 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFALEXINA": {"dose_em_g": "0.5g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "AMOXICILINA + CLAVULANATO": {"dose_em_g": "0.875g", "frequência": "12 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "TRAUMA DE CRÂNIO ABERTO": {
+            "_secao_diretriz": "5.1 — fratura aberta de crânio (com detritos: ceftriaxona + metronidazol)",
+            "_duracao": "7 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFAZOLINA": {"dose_em_g": null, "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "24 horas", "duração": null},
+                    "METRONIDAZOL": {"dose_em_g": "0.5g", "frequência": "6 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "TRAUMA DE CRÂNIO FECHADO": {
+            "_secao_diretriz": "5.1 — trauma de crânio fechado, cirúrgico",
+            "_duracao": "24 horas",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFAZOLINA": {"dose_em_g": null, "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "FRATURA DE BASE DE CRÂNIO COM FÍSTULA LIQUÓRICA": {
+            "_secao_diretriz": "5.1 — fratura de base de crânio com fístula liquórica (contraindicado se fístula > 5-7 dias)",
+            "_duracao": "5 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "24 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "PNEUMOENCÉFALO TRAUMÁTICO": {
+            "_secao_diretriz": "5.1 — pneumoencéfalo traumático: profilaxia somente com fístula de LCR (otorreia/rinorreia)",
+            "_duracao": "48 horas",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "24 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "FRATURA DE FACE FECHADA": {
+            "_secao_diretriz": "5.1 — fratura facial fechada com osteossíntese (sem indicação cirúrgica: sem antibiótico)",
+            "_duracao": "48 horas",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMPICILINA + SULBACTAM": {"dose_em_g": "3g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CEFAZOLINA": {"dose_em_g": null, "frequência": "8 horas", "duração": null},
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "FRATURA DE FACE EXPOSTA": {
+            "_secao_diretriz": "5.1 — fratura facial aberta",
+            "_duracao": "72 horas",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMPICILINA + SULBACTAM": {"dose_em_g": "3g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CEFAZOLINA": {"dose_em_g": null, "frequência": "8 horas", "duração": null},
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "LESÃO DO GLOBO OCULAR": {
+            "_secao_diretriz": "5.1 — lesão do globo ocular (vancomicina 15-20 mg/kg 12/12h; cefepima/ceftazidima 1-2 g 8/8h)",
+            "_duracao": "2 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null},
+                    "CEFEPIMA": {"dose_em_g": null, "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CEFTAZIDIMA": {"dose_em_g": null, "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "TRAUMA TORÁCICO COM DRENAGEM": {
+            "_secao_diretriz": "5.1 — lesão torácica penetrante ou contusa com dreno torácico",
+            "_duracao": "24 horas",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFAZOLINA": {"dose_em_g": null, "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "CONTUSÃO PULMONAR": {
+            "_secao_diretriz": "5.1 — contusão pulmonar",
+            "_observacao": "Não há tratamento antimicrobiano específico para contusão pulmonar.",
+            "tratamento_proposto": {
+              "sem_indicacao_antimicrobiano": true
+            }
+          },
+          "LESÃO VASCULAR TRAUMÁTICA": {
+            "_secao_diretriz": "5.1 — trauma com lesão vascular sem contaminação",
+            "_duracao": "24 horas",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFAZOLINA": {"dose_em_g": null, "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "PERFURAÇÃO DE ESÔFAGO": {
+            "_secao_diretriz": "5.1 — perfuração de esôfago traumática ou por procedimento",
+            "_duracao": "7 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMPICILINA + SULBACTAM": {"dose_em_g": "3g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null},
+                    "GENTAMICINA": {"dose_em_g": null, "frequência": "24 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "TRAUMA ABDOMINAL": {
+            "_secao_diretriz": "5.1 — trauma abdominal fechado/penetrante",
+            "_duracao": "sem lesão de víscera oca: suspender; víscera oca operada <= 12h: 72 horas; > 12h: 5-7 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMPICILINA + SULBACTAM": {"dose_em_g": "3g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null},
+                    "GENTAMICINA": {"dose_em_g": null, "frequência": "24 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "ESPLENECTOMIA PÓS-TRAUMA": {
+            "_secao_diretriz": "5.1 — esplenectomia pós-trauma",
+            "_duracao": "24 horas",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMPICILINA + SULBACTAM": {"dose_em_g": "3g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "AMOXICILINA": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "FRATURA EXPOSTA GA I": {
+            "_secao_diretriz": "5.1 — fratura exposta Gustilo-Anderson tipo I",
+            "_duracao": "24 horas",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "FRATURA EXPOSTA GA II": {
+            "_secao_diretriz": "5.1 — fratura exposta Gustilo-Anderson tipo II",
+            "_duracao": "48 horas",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "FRATURA EXPOSTA GA III": {
+            "_secao_diretriz": "5.1 — fratura exposta Gustilo-Anderson tipo III",
+            "_duracao": "72 horas",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFAZOLINA": {"dose_em_g": null, "frequência": "8 horas", "duração": null},
+                    "GENTAMICINA": {"dose_em_g": null, "frequência": "24 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null},
+                    "GENTAMICINA": {"dose_em_g": null, "frequência": "24 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "FRATURA EXPOSTA (GRAU NÃO INFORMADO)": {
+            "_secao_diretriz": "5.1 — fratura exposta sem classificação de Gustilo-Anderson: aceita esquemas de qualquer tipo",
+            "_duracao": "24-72 horas conforme o tipo",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CEFAZOLINA": {"dose_em_g": null, "frequência": "8 horas", "duração": null},
+                    "GENTAMICINA": {"dose_em_g": null, "frequência": "24 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "QUEIMADURA (SEM INFECÇÃO)": {
+            "_secao_diretriz": "5.4.2 — queimadura e abrasão (1º, 2º, 3º grau, eletrocussão)",
+            "_observacao": "Sem antibiótico na abordagem inicial; queimadura com infecção não é coberta por esta regra.",
+            "tratamento_proposto": {
+              "sem_indicacao_antimicrobiano": true
+            }
+          },
+          "LESÃO INALATÓRIA": {
+            "_secao_diretriz": "5.4.2 — lesão inalatória com intubação (sem ventilação mecânica: sem antibiótico)",
+            "_duracao": "apenas peri-intubação",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFAZOLINA": {"dose_em_g": null, "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "APENDICITE NÃO COMPLICADA": {
+            "_secao_diretriz": "5.2 — apendicite edematosa",
+            "_duracao": "24 horas",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMPICILINA + SULBACTAM": {"dose_em_g": "3g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null},
+                    "GENTAMICINA": {"dose_em_g": null, "frequência": "24 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "APENDICITE COMPLICADA": {
+            "_secao_diretriz": "5.2 — apendicite perfurada, abscesso ou peritonite local",
+            "_duracao": "7 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMPICILINA + SULBACTAM": {"dose_em_g": "3g", "frequência": "6 horas", "duração": null},
+                    "GENTAMICINA": {"dose_em_g": null, "frequência": "24 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null},
+                    "GENTAMICINA": {"dose_em_g": null, "frequência": "24 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "DIVERTICULITE NÃO COMPLICADA": {
+            "_secao_diretriz": "5.2 — diverticulite aguda não complicada",
+            "_duracao": "7 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMOXICILINA + CLAVULANATO": {"dose_em_g": "0.875g", "frequência": "12 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CIPROFLOXACINO": {"dose_em_g": "0.5g", "frequência": "12 horas", "duração": null},
+                    "METRONIDAZOL": {"dose_em_g": "0.5g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "MOXIFLOXACINO": {"dose_em_g": "0.4g", "frequência": "24 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "DIVERTICULITE COMPLICADA": {
+            "_secao_diretriz": "5.2 — diverticulite aguda complicada",
+            "_duracao": "7-10 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "PIPERACILINA + TAZOBACTAM": {"dose_em_g": "4.5g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "MEROPENEM": {"dose_em_g": "1g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "DIVERTICULITE (GRAVIDADE NÃO INFORMADA)": {
+            "_secao_diretriz": "5.2 — diverticulite sem classificação: aceita esquemas da forma complicada ou não complicada",
+            "_duracao": "7-10 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "PIPERACILINA + TAZOBACTAM": {"dose_em_g": "4.5g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "MEROPENEM": {"dose_em_g": "1g", "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "AMOXICILINA + CLAVULANATO": {"dose_em_g": "0.875g", "frequência": "12 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CIPROFLOXACINO": {"dose_em_g": "0.5g", "frequência": "12 horas", "duração": null},
+                    "METRONIDAZOL": {"dose_em_g": "0.5g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "MOXIFLOXACINO": {"dose_em_g": "0.4g", "frequência": "24 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "COLECISTITE": {
+            "_secao_diretriz": "5.3 — colecistite aguda ou gangrenosa sem perfuração",
+            "_duracao": "48 horas",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMPICILINA + SULBACTAM": {"dose_em_g": "3g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "GENTAMICINA": {"dose_em_g": null, "frequência": "24 horas", "duração": null},
+                    "METRONIDAZOL": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "COLECISTITE COMPLICADA": {
+            "_secao_diretriz": "5.3 — colecistite aguda com perfuração, abscesso ou peritonite local",
+            "_duracao": "7 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMPICILINA + SULBACTAM": {"dose_em_g": "3g", "frequência": "6 horas", "duração": null},
+                    "GENTAMICINA": {"dose_em_g": null, "frequência": "24 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "24 horas", "duração": null},
+                    "METRONIDAZOL": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "COLANGITE": {
+            "_secao_diretriz": "5.3 — colangite biliar aguda",
+            "_duracao": "7 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "PIPERACILINA + TAZOBACTAM": {"dose_em_g": "4.5g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "MEROPENEM": {"dose_em_g": "1g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "PANCREATITE SEM INFECÇÃO": {
+            "_secao_diretriz": "5.3 — pancreatite aguda",
+            "_observacao": "Antibiótico indicado apenas na pancreatite necrótica e infectada.",
+            "tratamento_proposto": {
+              "sem_indicacao_antimicrobiano": true
+            }
+          },
+          "PANCREATITE NECROTIZANTE INFECTADA": {
+            "_secao_diretriz": "5.3 — pancreatite necrótica e infectada",
+            "_duracao": "14 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "MEROPENEM": {"dose_em_g": "1g", "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "PIPERACILINA + TAZOBACTAM": {"dose_em_g": "4.5g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "24 horas", "duração": null},
+                    "METRONIDAZOL": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "ABSCESSO INTRA-ABDOMINAL": {
+            "_secao_diretriz": "5.3 — abscesso intra-abdominal",
+            "branching_field": "Tipo de infecção resposta",
+            "values": {
+              "COMUNITÁRIA": {
+                "branching_field": "Critérios de sepse SIM resposta",
+                "values": {
+                  "NÃO": {
+                    "_secao_diretriz": "5.3 — abscesso intra-abdominal, infecção leve a moderada (comunitária, sem sepse)",
+                    "_duracao": "após drenagem adequada, pelo menos 4-7 dias",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {
+                          "all_required_medicines": {
+                            "ERTAPENEM": {"dose_em_g": "1g", "frequência": "24 horas", "duração": null}
+                          }
+                        },
+                        {
+                          "all_required_medicines": {
+                            "MOXIFLOXACINO": {"dose_em_g": "0.4g", "frequência": "24 horas", "duração": null}
+                          }
+                        },
+                        {
+                          "all_required_medicines": {
+                            "CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null},
+                            "METRONIDAZOL": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                          }
+                        },
+                        {
+                          "all_required_medicines": {
+                            "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "24 horas", "duração": null},
+                            "METRONIDAZOL": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                          }
+                        },
+                        {
+                          "all_required_medicines": {
+                            "CIPROFLOXACINO": {"dose_em_g": "0.4g", "frequência": "12 horas", "duração": null},
+                            "METRONIDAZOL": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                          }
+                        },
+                        {
+                          "all_required_medicines": {
+                            "LEVOFLOXACINO": {"dose_em_g": "0.5g", "frequência": null, "duração": null},
+                            "METRONIDAZOL": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "SIM": {
+                    "_secao_diretriz": "5.3 — abscesso intra-abdominal, infecção grave e/ou nosocomial (meropenem se risco de ESBL)",
+                    "_duracao": "após drenagem adequada, pelo menos 4-7 dias",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {
+                          "all_required_medicines": {
+                            "PIPERACILINA + TAZOBACTAM": {"dose_em_g": "4.5g", "frequência": "6 horas", "duração": null}
+                          }
+                        },
+                        {
+                          "all_required_medicines": {
+                            "MEROPENEM": {"dose_em_g": "1g", "frequência": "8 horas", "duração": null}
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "HOSPITALAR": {
+                "_secao_diretriz": "5.3 — abscesso intra-abdominal, infecção grave e/ou nosocomial (meropenem se risco de ESBL)",
+                "_duracao": "após drenagem adequada, pelo menos 4-7 dias",
+                "tratamento_proposto": {
+                  "any_one_of_required_medicines": [
+                    {
+                      "all_required_medicines": {
+                        "PIPERACILINA + TAZOBACTAM": {"dose_em_g": "4.5g", "frequência": "6 horas", "duração": null}
+                      }
+                    },
+                    {
+                      "all_required_medicines": {
+                        "MEROPENEM": {"dose_em_g": "1g", "frequência": "8 horas", "duração": null}
+                      }
+                    }
+                  ]
+                }
+              },
+              "INFECÇÃO DE SÍTIO CIRÚRGICO": {
+                "_secao_diretriz": "5.3 — abscesso intra-abdominal, infecção grave e/ou nosocomial (meropenem se risco de ESBL)",
+                "_duracao": "após drenagem adequada, pelo menos 4-7 dias",
+                "tratamento_proposto": {
+                  "any_one_of_required_medicines": [
+                    {
+                      "all_required_medicines": {
+                        "PIPERACILINA + TAZOBACTAM": {"dose_em_g": "4.5g", "frequência": "6 horas", "duração": null}
+                      }
+                    },
+                    {
+                      "all_required_medicines": {
+                        "MEROPENEM": {"dose_em_g": "1g", "frequência": "8 horas", "duração": null}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "ERISIPELA": {
+            "_secao_diretriz": "5.4 — erisipela",
+            "_duracao": "5-7 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMOXICILINA": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "AMOXICILINA + CLAVULANATO": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "IMPETIGO": {
+            "_secao_diretriz": "5.4 — impetigo",
+            "_duracao": "5 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFALEXINA": {"dose_em_g": "0.5g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "AZITROMICINA": {"dose_em_g": "0.5g", "frequência": "24 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "ABSCESSO SUPERFICIAL": {
+            "_secao_diretriz": "5.4 — abscesso superficial",
+            "_duracao": "7 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFALEXINA": {"dose_em_g": "0.5g", "frequência": "6 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "CELULITE": {
+            "_secao_diretriz": "5.4 — celulite superficial (a diretriz só traz o esquema ambulatorial, via oral)",
+            "_duracao": "7 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CEFALEXINA": {"dose_em_g": "0.5g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "AMOXICILINA + CLAVULANATO": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "FASCIÍTE NECROTIZANTE TIPO I": {
+            "_secao_diretriz": "5.4 — fasciíte necrotizante tipo I, polimicrobiana (inclui gangrena de Fournier)",
+            "_duracao": "7-14 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "PIPERACILINA + TAZOBACTAM": {"dose_em_g": "4.5g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "MEROPENEM": {"dose_em_g": "1g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "FASCIÍTE NECROTIZANTE TIPO II": {
+            "_secao_diretriz": "5.4 — fasciíte necrotizante tipo II, monomicrobiana (S. pyogenes / S. aureus)",
+            "_duracao": "7-14 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "BENZILPENICILIN": {"dose_em_g": null, "frequência": "4 horas", "duração": null},
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "FASCIÍTE NECROTIZANTE (TIPO NÃO INFORMADO)": {
+            "_secao_diretriz": "5.4 — fasciíte necrotizante sem tipo: aceita esquemas do tipo I ou II",
+            "_duracao": "7-14 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "PIPERACILINA + TAZOBACTAM": {"dose_em_g": "4.5g", "frequência": "6 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "MEROPENEM": {"dose_em_g": "1g", "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "BENZILPENICILIN": {"dose_em_g": null, "frequência": "4 horas", "duração": null},
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "MIONECROSE CLOSTRIDIANA": {
+            "_secao_diretriz": "5.4 — mionecrose clostridiana / gangrena gasosa (tipo III)",
+            "_duracao": "7-10 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "BENZILPENICILIN": {"dose_em_g": null, "frequência": "4 horas", "duração": null},
+                    "CLINDAMICINA": {"dose_em_g": "0.9g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "MORDEDURA ANIMAL": {
+            "_secao_diretriz": "5.4 — mordedura de gato ou cachorro",
+            "_duracao": "3-5 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMOXICILINA + CLAVULANATO": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "MOXIFLOXACINO": {"dose_em_g": "0.4g", "frequência": "24 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "DOXICICLINA": {"dose_em_g": "0.1g", "frequência": "12 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "MORDEDURA HUMANA": {
+            "_secao_diretriz": "5.4 — mordedura humana",
+            "_duracao": "3-5 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "AMOXICILINA + CLAVULANATO": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "MOXIFLOXACINO": {"dose_em_g": "0.4g", "frequência": "24 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "EXPOSIÇÃO À ÁGUA DOCE": {
+            "_secao_diretriz": "5.4 — infecção após exposição à água doce (Aeromonas)",
+            "_duracao": "7-14 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "CIPROFLOXACINO": {"dose_em_g": null, "frequência": "12 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CEFTRIAXONA": {"dose_em_g": null, "frequência": "24 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "CEFEPIMA": {"dose_em_g": "2g", "frequência": "12 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          },
+          "EXPOSIÇÃO À ÁGUA MARINHA": {
+            "_secao_diretriz": "5.4 — infecção após exposição a águas marinhas (Vibrio vulnificus)",
+            "_duracao": "7-14 dias",
+            "tratamento_proposto": {
+              "any_one_of_required_medicines": [
+                {
+                  "all_required_medicines": {
+                    "DOXICICLINA": {"dose_em_g": "0.1g", "frequência": "12 horas", "duração": null},
+                    "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "24 horas", "duração": null}
+                  }
+                },
+                {
+                  "all_required_medicines": {
+                    "DOXICICLINA": {"dose_em_g": "0.1g", "frequência": "12 horas", "duração": null},
+                    "CEFTAZIDIMA": {"dose_em_g": "1g", "frequência": "8 horas", "duração": null}
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

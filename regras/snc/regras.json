@@ -1,0 +1,287 @@
+{
+  "branching_field": "Topografia resposta",
+  "values": {
+    "SISTEMA NERVOSO CENTRAL": {
+      "branching_field": "Tipo de infecção resposta",
+      "values": {
+
+        "COMUNITÁRIA": {
+          "branching_field": "Diagnóstico resposta",
+          "values": {
+
+            "MENINGITE": {
+              "range_branching_field": "IDADE",
+              "ranges": [
+                {
+                  "condition": "<50",
+                  "branch": {
+                    "tratamento_proposto": {
+                      "via_obrigatoria": "EV - ENDOVENOSA",
+                      "duracao_minima_dias": 10,
+                      "duracao_maxima_dias": 14,
+                      "all_required_medicines": {
+                        "VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}
+                      },
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"CEFTRIAXONA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"MEROPENEM":   {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  }
+                },
+                {
+                  "condition": ">=50",
+                  "branch": {
+                    "tratamento_proposto": {
+                      "via_obrigatoria": "EV - ENDOVENOSA",
+                      "duracao_minima_dias": 10,
+                      "duracao_maxima_dias": 14,
+                      "all_required_medicines": {
+                        "VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null},
+                        "AMPICILINA":  {"dose_em_g": null, "frequência": null, "duração": null}
+                      },
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"CEFTRIAXONA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"MEROPENEM":   {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+
+            "MENINGITE BACTERIANA": {
+              "range_branching_field": "IDADE",
+              "ranges": [
+                {
+                  "condition": "<50",
+                  "branch": {
+                    "tratamento_proposto": {
+                      "via_obrigatoria": "EV - ENDOVENOSA",
+                      "duracao_minima_dias": 10,
+                      "duracao_maxima_dias": 14,
+                      "all_required_medicines": {
+                        "VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}
+                      },
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"CEFTRIAXONA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"MEROPENEM":   {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  }
+                },
+                {
+                  "condition": ">=50",
+                  "branch": {
+                    "tratamento_proposto": {
+                      "via_obrigatoria": "EV - ENDOVENOSA",
+                      "duracao_minima_dias": 10,
+                      "duracao_maxima_dias": 14,
+                      "all_required_medicines": {
+                        "VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null},
+                        "AMPICILINA":  {"dose_em_g": null, "frequência": null, "duração": null}
+                      },
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"CEFTRIAXONA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"MEROPENEM":   {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+
+            "MENINGOENCEFALITE": {
+              "range_branching_field": "IDADE",
+              "ranges": [
+                {
+                  "condition": "<50",
+                  "branch": {
+                    "tratamento_proposto": {
+                      "via_obrigatoria": "EV - ENDOVENOSA",
+                      "duracao_minima_dias": 10,
+                      "duracao_maxima_dias": 14,
+                      "all_required_medicines": {
+                        "VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}
+                      },
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"CEFTRIAXONA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"MEROPENEM":   {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  }
+                },
+                {
+                  "condition": ">=50",
+                  "branch": {
+                    "tratamento_proposto": {
+                      "via_obrigatoria": "EV - ENDOVENOSA",
+                      "duracao_minima_dias": 10,
+                      "duracao_maxima_dias": 14,
+                      "all_required_medicines": {
+                        "VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null},
+                        "AMPICILINA":  {"dose_em_g": null, "frequência": null, "duração": null}
+                      },
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"CEFTRIAXONA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"MEROPENEM":   {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+
+            "ENCEFALITE": {
+              "tratamento_proposto": {
+                "via_obrigatoria": "EV - ENDOVENOSA",
+                "duracao_minima_dias": 14,
+                "duracao_maxima_dias": 21,
+                "all_required_medicines": {
+                  "ACICLOVIR": {"dose_em_g": null, "frequência": null, "duração": null}
+                }
+              }
+            },
+
+            "ENCEFALITE VIRAL": {
+              "tratamento_proposto": {
+                "via_obrigatoria": "EV - ENDOVENOSA",
+                "duracao_minima_dias": 14,
+                "duracao_maxima_dias": 21,
+                "all_required_medicines": {
+                  "ACICLOVIR": {"dose_em_g": null, "frequência": null, "duração": null}
+                }
+              }
+            },
+
+            "ENCEFALITE VIRAL A/E": {
+              "tratamento_proposto": {
+                "via_obrigatoria": "EV - ENDOVENOSA",
+                "duracao_minima_dias": 14,
+                "duracao_maxima_dias": 21,
+                "all_required_medicines": {
+                  "ACICLOVIR": {"dose_em_g": null, "frequência": null, "duração": null}
+                }
+              }
+            },
+
+            "ABSCESSO CEREBRAL": {
+              "tratamento_proposto": {
+                "via_obrigatoria": "EV - ENDOVENOSA",
+                "duracao_minima_dias": 28,
+                "duracao_maxima_dias": 56,
+                "all_required_medicines": {
+                  "METRONIDAZOL": {"dose_em_g": null, "frequência": null, "duração": null}
+                },
+                "any_one_of_required_medicines": [
+                  {"all_required_medicines": {"CEFTRIAXONA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                  {"all_required_medicines": {"MEROPENEM":   {"dose_em_g": null, "frequência": null, "duração": null}}}
+                ]
+              }
+            },
+
+            "ABCESSO CEREBRAL": {
+              "tratamento_proposto": {
+                "via_obrigatoria": "EV - ENDOVENOSA",
+                "duracao_minima_dias": 28,
+                "duracao_maxima_dias": 56,
+                "all_required_medicines": {
+                  "METRONIDAZOL": {"dose_em_g": null, "frequência": null, "duração": null}
+                },
+                "any_one_of_required_medicines": [
+                  {"all_required_medicines": {"CEFTRIAXONA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                  {"all_required_medicines": {"MEROPENEM":   {"dose_em_g": null, "frequência": null, "duração": null}}}
+                ]
+              }
+            },
+
+            "NEUROSSIFILIS": {
+              "tratamento_proposto": {
+                "via_obrigatoria": "EV - ENDOVENOSA",
+                "duracao_minima_dias": 14,
+                "duracao_maxima_dias": 14,
+                "any_one_of_required_medicines": [
+                  {"all_required_medicines": {"BENZILPENICILIN": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                  {"all_required_medicines": {"CEFTRIAXONA":     {"dose_em_g": null, "frequência": null, "duração": null}}}
+                ]
+              }
+            },
+
+            "NEUROSSÍFILIS": {
+              "tratamento_proposto": {
+                "via_obrigatoria": "EV - ENDOVENOSA",
+                "duracao_minima_dias": 14,
+                "duracao_maxima_dias": 14,
+                "any_one_of_required_medicines": [
+                  {"all_required_medicines": {"BENZILPENICILIN": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                  {"all_required_medicines": {"CEFTRIAXONA":     {"dose_em_g": null, "frequência": null, "duração": null}}}
+                ]
+              }
+            },
+
+            "NEUROCRIPTOCOCOSE": {
+              "tratamento_proposto": {
+                "via_obrigatoria": "EV - ENDOVENOSA",
+                "duracao_minima_dias": 14,
+                "duracao_maxima_dias": 14,
+                "all_required_medicines": {
+                  "ANFOTERICINA": {"dose_em_g": null, "frequência": null, "duração": null},
+                  "FLUCITOSINA":  {"dose_em_g": null, "frequência": null, "duração": null}
+                }
+              }
+            },
+
+            "NEUROTOXOPLASMOSE": {
+              "tratamento_proposto": {
+                "via_obrigatoria": null,
+                "duracao_minima_dias": 42,
+                "duracao_maxima_dias": 42,
+                "any_one_of_required_medicines": [
+                  {"all_required_medicines": {"SULFAMETOXAZOL + TRIMETOPRIMA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                  {"all_required_medicines": {"SULFAMETOXAZOL+TRIMETOPRIMA":   {"dose_em_g": null, "frequência": null, "duração": null}}}
+                ]
+              }
+            }
+
+          }
+        },
+
+        "HOSPITALAR": {
+          "branching_field": "Diagnóstico resposta",
+          "values": {
+            "MENINGITE":                     {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "MENINGITE POS NEUROCIRURGIA":   {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "MENINGITE BACTERIANA":          {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "VENTRICULITE":                  {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "VENTRICULITE?":                 {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "ABSCESSO CEREBRAL":             {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 28, "duracao_maxima_dias": 56, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "ABCESSO CEREBRAL":              {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 28, "duracao_maxima_dias": 56, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "ISC":                           {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "INFECÇÃO DE FO":                {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "INFECCAO DE FO":                {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "IFO":                           {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "INFECÇÃO DE FERIDA OPERATÓRIA": {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "EMPIEMA EXTRADURAL":             {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "EMPIEMA CEREBRAL":              {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}}
+          }
+        },
+
+        "INFECÇÃO DE SÍTIO CIRÚRGICO": {
+          "branching_field": "Diagnóstico resposta",
+          "values": {
+            "MENINGITE":                     {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "MENINGITE POS NEUROCIRURGIA":   {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "VENTRICULITE":                  {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "ABSCESSO CEREBRAL":             {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 28, "duracao_maxima_dias": 56, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "ABCESSO CEREBRAL":              {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 28, "duracao_maxima_dias": 56, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "ISC":                           {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "INFECÇÃO DE FO":                {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "INFECCAO DE FO":                {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}},
+            "IFO":                           {"tratamento_proposto": {"via_obrigatoria": "EV - ENDOVENOSA", "duracao_minima_dias": 10, "duracao_maxima_dias": 14, "all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}, "any_one_of_required_medicines": [{"all_required_medicines": {"CEFEPIMA":  {"dose_em_g": null, "frequência": null, "duração": null}}}, {"all_required_medicines": {"MEROPENEM": {"dose_em_g": null, "frequência": null, "duração": null}}}]}}
+          }
+        }
+
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "_diretriz": "MANUAL NOVO (IPCS) — Infecção primária de corrente sanguínea relacionada a cateter venoso central (HB/IGESDF), seção 5.6",
+  "_observacao": "Vancomicina (15-20 mg/kg 12/12h) e daptomicina (8-12 mg/kg/dia) têm dose por peso e ajuste por função renal/nível sérico: o motor valida apenas a presença. Piperacilina/tazobactam, cefepima e meropenem têm dose e intervalo validados. Amicacina (5.6.3) é opcional e não é exigida.",
+  "_duracao_por_agente": {
+    "_observacao": "Fluxograma da seção 5.6 (IPCS em cateter de curta permanência). Informativo: a duração depende do agente isolado e não é validada pelo motor.",
+    "COMPLICADA (tromboflebite supurativa, endocardite, osteomielite)": "remover cateter; 4-6 semanas (6-8 semanas se osteomielite em adultos)",
+    "ESTAFILOCOCO COAGULASE NEGATIVO": "remover cateter; 5-7 dias (se mantiver o cateter: lock terapia + sistêmico por 10-14 dias)",
+    "STAPHYLOCOCCUS AUREUS": "remover cateter; >= 14 dias",
+    "ENTEROCOCOS": "remover cateter; 7-14 dias",
+    "BACILO GRAM-NEGATIVO": "remover cateter; 7-14 dias",
+    "CANDIDA SPP": "remover cateter; 14 dias após a 1ª hemocultura negativa"
+  },
+  "branching_field": "Topografia resposta",
+  "values": {
+    "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)": {
+      "_observacao": "As doses da seção 5.6 são de adulto; pacientes pediátricos não têm esquema definido na diretriz.",
+      "range_branching_field": "IDADE",
+      "ranges": [
+        {
+          "condition": ">=18",
+          "branch": {
+            "branching_field": "Paciente com cateter venoso central",
+            "values": {
+              "SIM": {
+                "_observacao": "A seção 5.6 define apenas o esquema EMPÍRICO; terapia guiada por cultura não tem regra de escolha de antimicrobiano (só duração por agente).",
+                "branching_field": "Empírico",
+                "values": {
+                  "SIM": {
+                    "branching_field": "Tipo de infecção resposta",
+                    "values": {
+
+                      "COMUNITÁRIA": {
+                        "_secao_diretriz": "5.6.1 — vindo da comunidade, CVC > 48h, sem uso prévio de antimicrobianos ou colonização por MDR",
+                        "critérios_obrigatórios": {
+                          "Antibióticos prévios SIM": false,
+                          "Colonização por MDR": false
+                        },
+                        "tratamento_proposto": {
+                          "via_obrigatoria": "EV - ENDOVENOSA",
+                          "any_one_of_required_medicines": [
+                            {"all_required_medicines": {
+                              "PIPERACILINA + TAZOBACTAM": {"dose_em_g": "4.5g", "frequência": "6 horas", "duração": null},
+                              "VANCOMICINA":               {"dose_em_g": null,   "frequência": null,      "duração": null}
+                            }},
+                            {"all_required_medicines": {
+                              "PIPERACILINA + TAZOBACTAM": {"dose_em_g": "4.5g", "frequência": "6 horas", "duração": null},
+                              "DAPTOMICINA":               {"dose_em_g": null,   "frequência": null,      "duração": null}
+                            }},
+                            {"all_required_medicines": {
+                              "CEFEPIMA":                  {"dose_em_g": "2g",   "frequência": "8 horas", "duração": null},
+                              "VANCOMICINA":               {"dose_em_g": null,   "frequência": null,      "duração": null}
+                            }},
+                            {"all_required_medicines": {
+                              "CEFEPIMA":                  {"dose_em_g": "2g",   "frequência": "8 horas", "duração": null},
+                              "DAPTOMICINA":               {"dose_em_g": null,   "frequência": null,      "duração": null}
+                            }}
+                          ]
+                        }
+                      },
+
+                      "HOSPITALAR": {
+                        "_observacao": "Instabilidade hemodinâmica não existe no dataset: usa-se 'Critérios de sepse SIM resposta' como proxy.",
+                        "branching_field": "Critérios de sepse SIM resposta",
+                        "values": {
+
+                          "NÃO": {
+                            "_secao_diretriz": "5.6.2 — crítico internado, CVC > 48h, com uso prévio de antimicrobianos, sem instabilidade hemodinâmica",
+                            "critérios_obrigatórios": {
+                              "Antibióticos prévios SIM": true
+                            },
+                            "tratamento_proposto": {
+                              "via_obrigatoria": "EV - ENDOVENOSA",
+                              "any_one_of_required_medicines": [
+                                {"all_required_medicines": {
+                                  "MEROPENEM":   {"dose_em_g": "1g", "frequência": "8 horas", "duração": null},
+                                  "VANCOMICINA": {"dose_em_g": null, "frequência": null,      "duração": null}
+                                }},
+                                {"all_required_medicines": {
+                                  "MEROPENEM":   {"dose_em_g": "1g", "frequência": "8 horas", "duração": null},
+                                  "DAPTOMICINA": {"dose_em_g": null, "frequência": null,      "duração": null}
+                                }}
+                              ]
+                            }
+                          },
+
+                          "SIM": {
+                            "_secao_diretriz": "5.6.3 — crítico internado, CVC > 48h, com uso prévio de antimicrobianos ou colonização por MDR, com instabilidade hemodinâmica (amicacina opcional, a critério da equipe/NUCIH)",
+                            "escolha_uma_das_alternativas": [
+                              {"Antibióticos prévios SIM": true},
+                              {"Colonização por MDR": true}
+                            ],
+                            "tratamento_proposto": {
+                              "via_obrigatoria": "EV - ENDOVENOSA",
+                              "any_one_of_required_medicines": [
+                                {"all_required_medicines": {
+                                  "MEROPENEM":   {"dose_em_g": "2g", "frequência": "8 horas", "duração": null},
+                                  "VANCOMICINA": {"dose_em_g": null, "frequência": null,      "duração": null}
+                                }},
+                                {"all_required_medicines": {
+                                  "MEROPENEM":   {"dose_em_g": "2g", "frequência": "8 horas", "duração": null},
+                                  "DAPTOMICINA": {"dose_em_g": null, "frequência": null,      "duração": null}
+                                }}
+                              ]
+                            }
+                          }
+
+                        }
+                      }
+
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

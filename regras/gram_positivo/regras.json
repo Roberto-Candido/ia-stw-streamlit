@@ -1,0 +1,616 @@
+{
+  "_diretriz": "GRAM POSITIVO 08.10.23 (HB/IGESDF) — tratamento direcionado por agente: S. aureus (Tabela 2 e Tabela 1), estafilococo coagulase-negativo (Tabela 1) e Enterococcus (tabela de infecções comuns e Tabela 4)",
+  "_observacao": "Só se aplica à terapia guiada por cultura (Empírico = NÃO). Agente, perfil de sensibilidade, sítio e tipo de valva são derivados pelo adaptador_gram_positivo.py. Doses por peso (vancomicina, daptomicina, teicoplanina, gentamicina) ou dadas como total diário em número variável de doses validam só a presença do antimicrobiano. Sítios sem linha na diretriz para o agente ficam sem regra.",
+  "range_branching_field": "IDADE",
+  "ranges": [
+    {
+      "condition": ">=18",
+      "branch": {
+        "branching_field": "Empírico",
+        "values": {
+          "NÃO": {
+            "branching_field": "Agente Gram-positivo",
+            "values": {
+              "S. AUREUS MRSA": {
+                "branching_field": "Sítio da infecção (Gram-positivo)",
+                "values": {
+                  "SISTEMA NERVOSO CENTRAL": {
+                    "_secao_diretriz": "Tabela 2, MRSA, sistema nervoso central",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}}
+                      ]
+                    }
+                  },
+                  "ENDOCARDITE": {
+                    "branching_field": "Tipo de valva",
+                    "values": {
+                      "NATIVA": {
+                        "_secao_diretriz": "Tabela 2, MRSA, endocardite de valva nativa (1ª opção vancomicina ou daptomicina; 2ª opção acrescenta rifampicina)",
+                        "tratamento_proposto": {
+                          "any_one_of_required_medicines": [
+                            {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"DAPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                          ]
+                        }
+                      },
+                      "PRÓTESE": {
+                        "_secao_diretriz": "Tabela 2, MRSA, endocardite de valva protética",
+                        "tratamento_proposto": {
+                          "any_one_of_required_medicines": [
+                            {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                          ]
+                        }
+                      },
+                      "NÃO INFORMADA": {
+                        "_secao_diretriz": "Tabela 2, MRSA, endocardite (valva não informada)",
+                        "_observacao": "O dataset raramente informa o tipo de valva: aceita os esquemas de valva nativa e protética.",
+                        "tratamento_proposto": {
+                          "any_one_of_required_medicines": [
+                            {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"DAPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "PNEUMONIA": {
+                    "_secao_diretriz": "Tabela 2, MRSA, pneumonia",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}}
+                      ]
+                    }
+                  },
+                  "BACTEREMIA": {
+                    "_secao_diretriz": "Tabela 2, MRSA, bacteremia",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DAPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "PELE E PARTES MOLES": {
+                    "_secao_diretriz": "Tabela 2, MRSA, infecção de pele e partes moles",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"TEICOPLANINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"DELAFLOXACINO": {"dose_em_g": "0.3g", "frequência": "12 horas", "duração": null}}}
+                      ]
+                    }
+                  },
+                  "OSTEOARTICULAR": {
+                    "_secao_diretriz": "Tabela 2, MRSA, infecções osteoarticulares",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"TEICOPLANINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}}
+                      ]
+                    }
+                  }
+                }
+              },
+              "S. AUREUS MSSA": {
+                "branching_field": "Sítio da infecção (Gram-positivo)",
+                "values": {
+                  "SISTEMA NERVOSO CENTRAL": {
+                    "_secao_diretriz": "Tabela 1 (S. aureus): oxacilina é a droga de escolha; orais cefalexina, clindamicina, doxiciclina e amoxicilina/clavulanato. Texto sobre bacteremia por S. aureus: oxacilina e cefazolina são os principais tratamentos para infecções por MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFALEXINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMOXICILINA + CLAVULANATO": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "ENDOCARDITE": {
+                    "branching_field": "Tipo de valva",
+                    "values": {
+                      "NATIVA": {
+                        "_secao_diretriz": "Tabela 2, MSSA, valva nativa",
+                        "tratamento_proposto": {
+                          "any_one_of_required_medicines": [
+                            {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                            {"all_required_medicines": {"CEFOTAXIMA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}}
+                          ]
+                        }
+                      },
+                      "PRÓTESE": {
+                        "_secao_diretriz": "Tabela 2, MSSA, valva protética (betalactâmico + rifampicina + gentamicina)",
+                        "tratamento_proposto": {
+                          "any_one_of_required_medicines": [
+                            {"all_required_medicines": {"OXACILINA": {"dose_em_g": "2g", "frequência": "4 horas", "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"CEFOTAXIMA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                          ]
+                        }
+                      },
+                      "NÃO INFORMADA": {
+                        "_secao_diretriz": "Tabela 2, MSSA, endocardite (valva não informada)",
+                        "_observacao": "O dataset raramente informa o tipo de valva: aceita os esquemas de valva nativa e protética.",
+                        "tratamento_proposto": {
+                          "any_one_of_required_medicines": [
+                            {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                            {"all_required_medicines": {"CEFOTAXIMA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                            {"all_required_medicines": {"OXACILINA": {"dose_em_g": "2g", "frequência": "4 horas", "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"CEFOTAXIMA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "PNEUMONIA": {
+                    "_secao_diretriz": "Tabela 1 (S. aureus): oxacilina é a droga de escolha; orais cefalexina, clindamicina, doxiciclina e amoxicilina/clavulanato. Texto sobre bacteremia por S. aureus: oxacilina e cefazolina são os principais tratamentos para infecções por MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFALEXINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMOXICILINA + CLAVULANATO": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "BACTEREMIA": {
+                    "_secao_diretriz": "Tabela 2, MSSA, bacteremia (oxacilina, cefazolina, cefotaxima); texto: ceftriaxona é alternativa na bacteremia por MSSA sem endocardite",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFOTAXIMA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFTRIAXONA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "PELE E PARTES MOLES": {
+                    "_secao_diretriz": "Tabela 1 (S. aureus): oxacilina é a droga de escolha; orais cefalexina, clindamicina, doxiciclina e amoxicilina/clavulanato. Texto sobre bacteremia por S. aureus: oxacilina e cefazolina são os principais tratamentos para infecções por MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFALEXINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMOXICILINA + CLAVULANATO": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "OSTEOARTICULAR": {
+                    "_secao_diretriz": "Tabela 1 (S. aureus): oxacilina é a droga de escolha; orais cefalexina, clindamicina, doxiciclina e amoxicilina/clavulanato. Texto sobre bacteremia por S. aureus: oxacilina e cefazolina são os principais tratamentos para infecções por MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFALEXINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMOXICILINA + CLAVULANATO": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "ITU": {
+                    "_secao_diretriz": "Tabela 1 (S. aureus): oxacilina é a droga de escolha; orais cefalexina, clindamicina, doxiciclina e amoxicilina/clavulanato. Texto sobre bacteremia por S. aureus: oxacilina e cefazolina são os principais tratamentos para infecções por MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFALEXINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMOXICILINA + CLAVULANATO": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "INTRA-ABDOMINAL": {
+                    "_secao_diretriz": "Tabela 1 (S. aureus): oxacilina é a droga de escolha; orais cefalexina, clindamicina, doxiciclina e amoxicilina/clavulanato. Texto sobre bacteremia por S. aureus: oxacilina e cefazolina são os principais tratamentos para infecções por MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFALEXINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMOXICILINA + CLAVULANATO": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  }
+                }
+              },
+              "S. AUREUS (PERFIL NÃO INFORMADO)": {
+                "branching_field": "Sítio da infecção (Gram-positivo)",
+                "values": {
+                  "SISTEMA NERVOSO CENTRAL": {
+                    "_secao_diretriz": "S. aureus sem perfil de oxacilina informado (sistema nervoso central): aceita esquemas de MRSA e de MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFALEXINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMOXICILINA + CLAVULANATO": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "ENDOCARDITE": {
+                    "branching_field": "Tipo de valva",
+                    "values": {
+                      "NATIVA": {
+                        "_secao_diretriz": "MRSA ou MSSA, valva nativa",
+                        "tratamento_proposto": {
+                          "any_one_of_required_medicines": [
+                            {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"DAPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                            {"all_required_medicines": {"CEFOTAXIMA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}}
+                          ]
+                        }
+                      },
+                      "PRÓTESE": {
+                        "_secao_diretriz": "MRSA ou MSSA, valva protética",
+                        "tratamento_proposto": {
+                          "any_one_of_required_medicines": [
+                            {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"OXACILINA": {"dose_em_g": "2g", "frequência": "4 horas", "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"CEFOTAXIMA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                          ]
+                        }
+                      },
+                      "NÃO INFORMADA": {
+                        "_secao_diretriz": "MRSA ou MSSA, endocardite (valva não informada)",
+                        "_observacao": "O dataset raramente informa o tipo de valva: aceita os esquemas de valva nativa e protética.",
+                        "tratamento_proposto": {
+                          "any_one_of_required_medicines": [
+                            {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"DAPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                            {"all_required_medicines": {"CEFOTAXIMA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                            {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"OXACILINA": {"dose_em_g": "2g", "frequência": "4 horas", "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                            {"all_required_medicines": {"CEFOTAXIMA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}, "RIFAMPICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "PNEUMONIA": {
+                    "_secao_diretriz": "S. aureus sem perfil de oxacilina informado (pneumonia): aceita esquemas de MRSA e de MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFALEXINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMOXICILINA + CLAVULANATO": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "BACTEREMIA": {
+                    "_secao_diretriz": "S. aureus sem perfil de oxacilina informado (bacteremia): aceita esquemas de MRSA e de MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DAPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFOTAXIMA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFTRIAXONA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "PELE E PARTES MOLES": {
+                    "_secao_diretriz": "S. aureus sem perfil de oxacilina informado (pele e partes moles): aceita esquemas de MRSA e de MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"TEICOPLANINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"DELAFLOXACINO": {"dose_em_g": "0.3g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFALEXINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMOXICILINA + CLAVULANATO": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "OSTEOARTICULAR": {
+                    "_secao_diretriz": "S. aureus sem perfil de oxacilina informado (osteoarticular): aceita esquemas de MRSA e de MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"TEICOPLANINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFALEXINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMOXICILINA + CLAVULANATO": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "ITU": {
+                    "_secao_diretriz": "S. aureus sem perfil de oxacilina informado (itu): aceita esquemas de MRSA e de MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFALEXINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMOXICILINA + CLAVULANATO": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "INTRA-ABDOMINAL": {
+                    "_secao_diretriz": "S. aureus sem perfil de oxacilina informado (intra-abdominal): aceita esquemas de MRSA e de MSSA",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"OXACILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CEFAZOLINA": {"dose_em_g": "2g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"CEFALEXINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMOXICILINA + CLAVULANATO": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  }
+                }
+              },
+              "ESTAFILOCOCO COAGULASE NEGATIVO": {
+                "_secao_diretriz": "Tabela 1 (S. epidermidis) e texto sobre SCN: glicopeptídeos (vancomicina, teicoplanina) são as drogas de escolha; alternativas linezolida, daptomicina, ceftarolina, sulfametoxazol-trimetoprima, doxiciclina, minociclina e clindamicina",
+                "_observacao": "A diretriz não separa por sítio de infecção nem por sensibilidade à oxacilina.",
+                "tratamento_proposto": {
+                  "any_one_of_required_medicines": [
+                    {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                    {"all_required_medicines": {"TEICOPLANINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                    {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}},
+                    {"all_required_medicines": {"DAPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                    {"all_required_medicines": {"CEFTAROLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                    {"all_required_medicines": {"SULFAMETOXAZOL + TRIMETOPRIMA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                    {"all_required_medicines": {"DOXICICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                    {"all_required_medicines": {"MINOCICLINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                    {"all_required_medicines": {"CLINDAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                  ]
+                }
+              },
+              "ENTEROCOCCUS SENSÍVEL À AMPICILINA": {
+                "branching_field": "Sítio da infecção (Gram-positivo)",
+                "values": {
+                  "ITU": {
+                    "_secao_diretriz": "Enterococo sensível, ITU: cistite simples (amoxicilina, nitrofurantoína, fosfomicina, levofloxacina) e cistite complicada (ampicilina, levofloxacina)",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"AMOXICILINA": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"NITROFURANTOINA": {"dose_em_g": "0.1g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"FOSFOMICINA": {"dose_em_g": "3g", "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"LEVOFLOXACINO": {"dose_em_g": null, "frequência": "24 horas", "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": "2g", "frequência": "6 horas", "duração": null}}}
+                      ]
+                    }
+                  },
+                  "BACTEREMIA": {
+                    "_secao_diretriz": "Enterococo sensível, bacteremia: ampicilina ou penicilina G (combinações com ceftriaxona ou aminoglicosídeo também satisfazem)",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": "2g", "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"BENZILPENICILINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "INTRA-ABDOMINAL": {
+                    "_secao_diretriz": "Enterococo sensível, intra-abdominal: penicilina ou ampicilina",
+                    "_observacao": "Na tabela da diretriz esta célula aparece deslocada para a coluna 'resistente a ampicilina'; pelo conteúdo, pertence ao enterococo sensível.",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"BENZILPENICILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "SISTEMA NERVOSO CENTRAL": {
+                    "_secao_diretriz": "Enterococo sensível, meningite: ampicilina + ceftriaxona + gentamicina (ou estreptomicina)",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": null, "frequência": "4 horas", "duração": null}, "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "12 horas", "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": null, "frequência": "4 horas", "duração": null}, "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "12 horas", "duração": null}, "ESTREPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "ENDOCARDITE": {
+                    "_secao_diretriz": "Tabela 4, enterococo sensível a penicilina (com ou sem alta resistência a aminoglicosídeo) e alérgicos à penicilina; valva nativa ou protética",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"BENZILPENICILINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": "2g", "frequência": "4 horas", "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": "2g", "frequência": "4 horas", "duração": null}, "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": "2g", "frequência": "4 horas", "duração": null}}},
+                        {"all_required_medicines": {"BENZILPENICILINA": {"dose_em_g": null, "frequência": null, "duração": null}, "ESTREPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  }
+                }
+              },
+              "ENTEROCOCCUS RESISTENTE À AMPICILINA": {
+                "branching_field": "Sítio da infecção (Gram-positivo)",
+                "values": {
+                  "ITU": {
+                    "_secao_diretriz": "Enterococo resistente a ampicilina, ITU",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "BACTEREMIA": {
+                    "_secao_diretriz": "Enterococo resistente a ampicilina, bacteremia: vancomicina ± gentamicina; ampicilina-sulbactam se a resistência for por betalactamase",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA + SULBACTAM": {"dose_em_g": null, "frequência": "4 horas", "duração": null}}}
+                      ]
+                    }
+                  },
+                  "SISTEMA NERVOSO CENTRAL": {
+                    "_secao_diretriz": "Enterococo resistente a ampicilina, meningite",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "ENDOCARDITE": {
+                    "_secao_diretriz": "Tabela 4, enterococo resistente a penicilina e sensível a vancomicina",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA + SULBACTAM": {"dose_em_g": null, "frequência": "6 horas", "duração": null}}}
+                      ]
+                    }
+                  }
+                }
+              },
+              "ENTEROCOCCUS VRE": {
+                "branching_field": "Sítio da infecção (Gram-positivo)",
+                "values": {
+                  "ITU": {
+                    "_secao_diretriz": "Enterococo resistente a ampicilina + VRE, ITU (texto: nitrofurantoína é eficaz em ITU por VRE)",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"DAPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"FOSFOMICINA": {"dose_em_g": "3g", "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"NITROFURANTOINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "BACTEREMIA": {
+                    "_secao_diretriz": "Enterococo resistente a ampicilina + VRE, bacteremia",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"DAPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "SISTEMA NERVOSO CENTRAL": {
+                    "_secao_diretriz": "Enterococo resistente a ampicilina + VRE, meningite",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"DAPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "ENDOCARDITE": {
+                    "_secao_diretriz": "Tabela 4, enterococo resistente a penicilina, aminoglicosídeo e vancomicina (daptomicina isolada ou combinada a ampicilina, ceftarolina, ertapenem ou fosfomicina)",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"DAPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  }
+                }
+              },
+              "ENTEROCOCCUS (PERFIL NÃO INFORMADO)": {
+                "branching_field": "Sítio da infecção (Gram-positivo)",
+                "values": {
+                  "ITU": {
+                    "_secao_diretriz": "Enterococo sem perfil informado (itu): aceita esquemas de enterococo sensível e resistente a ampicilina",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"AMOXICILINA": {"dose_em_g": "0.5g", "frequência": "8 horas", "duração": null}}},
+                        {"all_required_medicines": {"NITROFURANTOINA": {"dose_em_g": "0.1g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"FOSFOMICINA": {"dose_em_g": "3g", "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"LEVOFLOXACINO": {"dose_em_g": null, "frequência": "24 horas", "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": "2g", "frequência": "6 horas", "duração": null}}},
+                        {"all_required_medicines": {"LINEZOLIDA": {"dose_em_g": "0.6g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "BACTEREMIA": {
+                    "_secao_diretriz": "Enterococo sem perfil informado (bacteremia): aceita esquemas de enterococo sensível e resistente a ampicilina",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": "2g", "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"BENZILPENICILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA + SULBACTAM": {"dose_em_g": null, "frequência": "4 horas", "duração": null}}}
+                      ]
+                    }
+                  },
+                  "INTRA-ABDOMINAL": {
+                    "_secao_diretriz": "Enterococo sem perfil informado (intra-abdominal): aceita esquemas de enterococo sensível e resistente a ampicilina",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"BENZILPENICILINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "SISTEMA NERVOSO CENTRAL": {
+                    "_secao_diretriz": "Enterococo sem perfil informado (sistema nervoso central): aceita esquemas de enterococo sensível e resistente a ampicilina",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": null, "frequência": "4 horas", "duração": null}, "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "12 horas", "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": null, "frequência": "4 horas", "duração": null}, "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "12 horas", "duração": null}, "ESTREPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}}
+                      ]
+                    }
+                  },
+                  "ENDOCARDITE": {
+                    "_secao_diretriz": "Enterococo sem perfil informado (endocardite): aceita esquemas de enterococo sensível e resistente a ampicilina",
+                    "tratamento_proposto": {
+                      "any_one_of_required_medicines": [
+                        {"all_required_medicines": {"BENZILPENICILINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": "2g", "frequência": "4 horas", "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": "2g", "frequência": "4 horas", "duração": null}, "CEFTRIAXONA": {"dose_em_g": "2g", "frequência": "12 horas", "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA": {"dose_em_g": "2g", "frequência": "4 horas", "duração": null}}},
+                        {"all_required_medicines": {"BENZILPENICILINA": {"dose_em_g": null, "frequência": null, "duração": null}, "ESTREPTOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"VANCOMICINA": {"dose_em_g": null, "frequência": null, "duração": null}, "GENTAMICINA": {"dose_em_g": null, "frequência": null, "duração": null}}},
+                        {"all_required_medicines": {"AMPICILINA + SULBACTAM": {"dose_em_g": null, "frequência": "6 horas", "duração": null}}}
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

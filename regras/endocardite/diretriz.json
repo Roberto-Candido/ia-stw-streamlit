@@ -1,0 +1,96 @@
+{
+  "nome": "Endocardite infecciosa — empírico",
+  "regras": "regras.json",
+  "casos": "casos.json",
+  "documento": "docs/diretrizes_completas/Endocardite Infecciosa 28.06.23.docx",
+  "fonte": "Endocardite Infecciosa 28.06.23 (terapia empírica)",
+  "avaliar_posologia": false,
+  "observacao": "Só a escolha do esquema é avaliada: a diretriz dá doses por peso (mg/kg) e duração em semanas, que o dataset não traz.",
+  "dataset": {
+    "campos": {
+      "texto": {
+        "Topografia resposta": "Topografia resposta",
+        "Tipo de infecção resposta": "Tipo de infecção resposta"
+      },
+      "booleano": {
+        "Empírico": "Empírico"
+      },
+      "numero": {
+        "IDADE": "IDADE"
+      }
+    },
+    "derivados": [
+      {
+        "campo": "tipo_valva",
+        "descricao": "Derivado do diagnóstico em texto livre. Vem antes de 'Diagnóstico resposta', que é reescrito.",
+        "tipo": "classificacao",
+        "fontes": [
+          "Diagnóstico resposta"
+        ],
+        "regras": [
+          {
+            "regex": "PROTES|PROTETIC|VALVA (BIOLOGICA|METALICA|MECANICA)|TROCA VALVAR",
+            "valor": "PRÓTESE"
+          },
+          {
+            "regex": "NATIVA",
+            "valor": "NATIVA"
+          }
+        ],
+        "padrao": "NÃO INFORMADA"
+      },
+      {
+        "campo": "meses_desde_cirurgia_valvar",
+        "descricao": "Só para prótese: endocardite precoce (< 12 meses) ou tardia; sem menção, DESCONHECIDO.",
+        "tipo": "classificacao",
+        "fontes": [
+          "Diagnóstico resposta"
+        ],
+        "quando": {
+          "campo": "tipo_valva",
+          "igual": "PRÓTESE"
+        },
+        "regras": [
+          {
+            "regex": "PRECOCE|RECENTE|< ?12 MESES",
+            "valor": "<12"
+          },
+          {
+            "regex": "TARDIA|> ?12 MESES",
+            "valor": ">=12"
+          }
+        ],
+        "padrao": "DESCONHECIDO"
+      },
+      {
+        "campo": "Diagnóstico resposta",
+        "descricao": "ENDOCARDITE quando o diagnóstico cita endocardite (ou EI), em qualquer topografia; profilaxia fica de fora.",
+        "tipo": "classificacao",
+        "fontes": [
+          "Diagnóstico resposta"
+        ],
+        "regras": [
+          {
+            "regex": "PROFILA",
+            "valor": null
+          },
+          {
+            "regex": "ENDOCARD|\\bEI\\b",
+            "valor": "ENDOCARDITE"
+          }
+        ]
+      }
+    ],
+    "pertence": [
+      {
+        "campo": "Diagnóstico resposta",
+        "preenchido": true
+      },
+      {
+        "campo": "Empírico",
+        "igual": true
+      }
+    ],
+    "resumo": "tipo_valva"
+  }
+}

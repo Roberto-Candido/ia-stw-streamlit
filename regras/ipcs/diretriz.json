@@ -1,0 +1,50 @@
+{
+  "nome": "IPCS — corrente sanguínea com cateter venoso central (5.6)",
+  "fonte": "MANUAL NOVO (IPCS), seção 5.6",
+  "regras": "regras.json",
+  "casos": "casos.json",
+  "documento": "docs/diretrizes_completas/MANUAL NOVO (IPCS).docx",
+  "dataset": {
+    "campos": {
+      "texto": {
+        "Topografia resposta": "Topografia resposta",
+        "Tipo de infecção resposta": "Tipo de infecção resposta",
+        "Diagnóstico resposta": "Diagnóstico resposta"
+      },
+      "booleano": {
+        "Paciente com cateter venoso central": "Paciente com cateter venoso central",
+        "Empírico": "Empírico",
+        "Critérios de sepse SIM resposta": "Critérios de sepse SIM resposta",
+        "Antibióticos prévios SIM": "Antibióticos prévios SIM"
+      },
+      "numero": {
+        "IDADE": "IDADE"
+      }
+    },
+    "derivados": [
+      {
+        "campo": "Colonização por MDR",
+        "descricao": "Não existe no dataset: inferido do texto livre de cultura. O lookahead descarta painéis negativos (ex.: 'KPC: NEGATIVO').",
+        "tipo": "classificacao",
+        "fontes": [
+          "Especificar cultura e microorganismo",
+          "Especificar cultura resposta"
+        ],
+        "regras": [
+          {
+            "regex": "(?:\\bMDR\\b|\\bXDR\\b|MULTI\\s*-?\\s*R\\b|MULTIRR?ESIST|MULTI\\s*RESIST|\\bPAN\\s*-?\\s*R\\b|PANRR?ESIST|\\bKPC\\b|\\bNDM\\b|\\bOXA\\s*-?\\s*48\\b|PRODUTOR[AE]?\\s+DE\\s+CARBAPENEMASE|\\bESBL\\b|\\bMRSA\\b|\\bVRE\\b)(?!\\s*[:=\\-]?\\s*NEGATIV)",
+            "valor": true
+          }
+        ],
+        "padrao": false
+      }
+    ],
+    "pertence": [
+      {
+        "campo": "Topografia resposta",
+        "igual": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)"
+      }
+    ],
+    "resumo": "Tipo de infecção resposta"
+  }
+}

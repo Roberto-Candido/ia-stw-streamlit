@@ -1,0 +1,627 @@
+[
+  {
+    "nome": "MRSA bacteremia — CONFORME — Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MRSA",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MRSA bacteremia — CONFORME — Daptomicina (2ª opção)",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MRSA",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "DAPTOMICINA": {
+          "dose_em_g": "0.5g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MRSA bacteremia — NÃO CONFORME — Oxacilina (sem cobertura para MRSA)",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MRSA",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "OXACILINA": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MRSA pneumonia — CONFORME — Linezolida 600 mg 12/12h",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MRSA",
+      "Sítio da infecção (Gram-positivo)": "PNEUMONIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "LINEZOLIDA": {
+          "dose_em_g": "0.6g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MRSA pneumonia — PARCIALMENTE CONFORME — Linezolida 600 mg 24/24h (intervalo)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MRSA",
+      "Sítio da infecção (Gram-positivo)": "PNEUMONIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "LINEZOLIDA": {
+          "dose_em_g": "0.6g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MRSA endocardite de prótese — CONFORME — Vancomicina + Rifampicina + Gentamicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MRSA",
+      "Sítio da infecção (Gram-positivo)": "ENDOCARDITE",
+      "Tipo de valva": "PRÓTESE",
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "RIFAMPICINA": {
+          "dose_em_g": "0.3g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "GENTAMICINA": {
+          "dose_em_g": "0.24g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MRSA endocardite de prótese — PARCIALMENTE CONFORME — Vancomicina isolada",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MRSA",
+      "Sítio da infecção (Gram-positivo)": "ENDOCARDITE",
+      "Tipo de valva": "PRÓTESE",
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MRSA endocardite, valva não informada — CONFORME — Vancomicina isolada",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MRSA",
+      "Sítio da infecção (Gram-positivo)": "ENDOCARDITE",
+      "Tipo de valva": "NÃO INFORMADA",
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MRSA ITU — SEM REGRA (a Tabela 2 não traz ITU)",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MRSA",
+      "Sítio da infecção (Gram-positivo)": "ITU",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MSSA bacteremia — CONFORME — Oxacilina",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MSSA",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "OXACILINA": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MSSA bacteremia — CONFORME — Cefazolina 2g 8/8h",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MSSA",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "CEFAZOLINA": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MSSA bacteremia — NÃO CONFORME — Vancomicina (MSSA deve receber betalactâmico)",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MSSA",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MSSA endocardite de prótese — CONFORME — Oxacilina 2g 4/4h + Rifampicina + Gentamicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MSSA",
+      "Sítio da infecção (Gram-positivo)": "ENDOCARDITE",
+      "Tipo de valva": "PRÓTESE",
+      "antibióticos": {
+        "OXACILINA": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "RIFAMPICINA": {
+          "dose_em_g": "0.3g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "GENTAMICINA": {
+          "dose_em_g": "0.24g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "MSSA osteoarticular — CONFORME — Cefazolina",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MSSA",
+      "Sítio da infecção (Gram-positivo)": "OSTEOARTICULAR",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "CEFAZOLINA": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "S. aureus sem perfil, bacteremia — CONFORME — Vancomicina (esquema de MRSA)",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS (PERFIL NÃO INFORMADO)",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "SCN — CONFORME — Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ESTAFILOCOCO COAGULASE NEGATIVO",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "SCN — CONFORME — Linezolida (alternativa)",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ESTAFILOCOCO COAGULASE NEGATIVO",
+      "Sítio da infecção (Gram-positivo)": "OSTEOARTICULAR",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "LINEZOLIDA": {
+          "dose_em_g": "0.6g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "SCN — NÃO CONFORME — Meropenem",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ESTAFILOCOCO COAGULASE NEGATIVO",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Enterococo sensível, bacteremia — CONFORME — Ampicilina 2g",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ENTEROCOCCUS SENSÍVEL À AMPICILINA",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "AMPICILINA": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Enterococo sensível, bacteremia — NÃO CONFORME — Piperacilina/tazobactam",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ENTEROCOCCUS SENSÍVEL À AMPICILINA",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "PIPERACILINA + TAZOBACTAM": {
+          "dose_em_g": "4.5g",
+          "frequência": "6 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Enterococo sensível, endocardite — CONFORME — Ampicilina + Ceftriaxona 2g 12/12h",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ENTEROCOCCUS SENSÍVEL À AMPICILINA",
+      "Sítio da infecção (Gram-positivo)": "ENDOCARDITE",
+      "Tipo de valva": "NATIVA",
+      "antibióticos": {
+        "AMPICILINA": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Enterococo sensível, meningite — PARCIALMENTE CONFORME — Ampicilina + Ceftriaxona sem gentamicina",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ENTEROCOCCUS SENSÍVEL À AMPICILINA",
+      "Sítio da infecção (Gram-positivo)": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "AMPICILINA": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Enterococo resistente a ampicilina, bacteremia — CONFORME — Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ENTEROCOCCUS RESISTENTE À AMPICILINA",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Enterococo resistente a ampicilina, ITU — NÃO CONFORME — Ampicilina",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ENTEROCOCCUS RESISTENTE À AMPICILINA",
+      "Sítio da infecção (Gram-positivo)": "ITU",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "AMPICILINA": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "VRE bacteremia — CONFORME — Daptomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ENTEROCOCCUS VRE",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "DAPTOMICINA": {
+          "dose_em_g": "0.5g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "VRE bacteremia — NÃO CONFORME — Vancomicina",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ENTEROCOCCUS VRE",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Enterococo sem perfil, ITU — CONFORME — Vancomicina (esquema de resistente a ampicilina)",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ENTEROCOCCUS (PERFIL NÃO INFORMADO)",
+      "Sítio da infecção (Gram-positivo)": "ITU",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Enterococo resistente a ampicilina, intra-abdominal — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "ENTEROCOCCUS RESISTENTE À AMPICILINA",
+      "Sítio da infecção (Gram-positivo)": "INTRA-ABDOMINAL",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Terapia empírica — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": true,
+      "Agente Gram-positivo": "S. AUREUS MRSA",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Mais de um Gram-positivo na cultura — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "IDADE": 60,
+      "Empírico": false,
+      "Agente Gram-positivo": "POLIMICROBIANO GRAM-POSITIVO",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Paciente pediátrico (doses da diretriz são de adulto) — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "IDADE": 8,
+      "Empírico": false,
+      "Agente Gram-positivo": "S. AUREUS MSSA",
+      "Sítio da infecção (Gram-positivo)": "BACTEREMIA",
+      "Tipo de valva": null,
+      "antibióticos": {
+        "OXACILINA": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  }
+]

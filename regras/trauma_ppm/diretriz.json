@@ -1,0 +1,227 @@
+{
+  "nome": "Trauma, pele e partes moles",
+  "fonte": "Novo Manual de trauma, pele e partes moles, seções 5.1 a 5.4",
+  "regras": "regras.json",
+  "casos": "casos.json",
+  "documento": "docs/diretrizes_completas/Novo Manual de trauma, pele e partes moles.docx",
+  "dataset": {
+    "campos": {
+      "texto": {
+        "Topografia resposta": "Topografia resposta",
+        "Tipo de infecção resposta": "Tipo de infecção resposta",
+        "Diagnóstico resposta": "Diagnóstico resposta"
+      },
+      "booleano": {
+        "Critérios de sepse SIM resposta": "Critérios de sepse SIM resposta"
+      },
+      "numero": {
+        "IDADE": "IDADE"
+      }
+    },
+    "derivados": [
+      {
+        "campo": "Condição clínica (Trauma/PPM)",
+        "descricao": "Condição clínica da diretriz a partir do diagnóstico em texto livre; a primeira regra que casar vence.",
+        "tipo": "classificacao",
+        "fontes": [
+          "Diagnóstico resposta"
+        ],
+        "padroes": {
+          "FRATURA": "\\b(FRATURA|FRATUTA|FRAT|FX)\\w*",
+          "FACE": "(MANDIBUL|FACE|FACIAL|MAXIL|ZIGOM|ORBIT|NASAL|NARIZ|SEIO FRONTAL)"
+        },
+        "regras": [
+          {
+            "regex": "PE\\s*DIAB|PE ISQUEMIC|CELULITE (ORBIT|POS[\\s-]?SEPTAL)",
+            "valor": null,
+            "descricao": "Pé diabético tem protocolo próprio; celulite orbitária não é a celulite superficial da seção 5.4."
+          },
+          {
+            "regex": "FASC[IE]+I?TE.*(TIPO\\s*(II|2)\\b|MONOMICROB|ESTREPTOC)",
+            "valor": "FASCIÍTE NECROTIZANTE TIPO II"
+          },
+          {
+            "regex": "FOURNIER|FASC[IE]+I?TE.*(TIPO\\s*(I|1)\\b|POLIMICROB)",
+            "valor": "FASCIÍTE NECROTIZANTE TIPO I"
+          },
+          {
+            "regex": "GANGRENA GASOSA|MIONECROSE",
+            "valor": "MIONECROSE CLOSTRIDIANA"
+          },
+          {
+            "regex": "FASC[IE]+I?TE|INFEC\\w* NECROTI[ZS]ANTE",
+            "valor": "FASCIÍTE NECROTIZANTE (TIPO NÃO INFORMADO)"
+          },
+          {
+            "regex": "MORD\\w*.*HUMAN",
+            "valor": "MORDEDURA HUMANA"
+          },
+          {
+            "regex": "MORD\\w*|AGRESS\\w* (POR )?(CAO|CACHORRO|GATO|ANIMAL)",
+            "valor": "MORDEDURA ANIMAL"
+          },
+          {
+            "regex": "VIBRIO|AGUA (DO )?MAR\\b|AGUA SALGADA",
+            "valor": "EXPOSIÇÃO À ÁGUA MARINHA"
+          },
+          {
+            "regex": "AEROMONAS|AGUA DOCE",
+            "valor": "EXPOSIÇÃO À ÁGUA DOCE"
+          },
+          {
+            "regex": "ERISIPELA",
+            "valor": "ERISIPELA"
+          },
+          {
+            "regex": "IMPETIGO",
+            "valor": "IMPETIGO"
+          },
+          {
+            "regex": "AB?S?CESSO (SUPERFICIAL|CUTANEO|SUBCUTANEO|DE PELE)|FURUNCUL",
+            "valor": "ABSCESSO SUPERFICIAL"
+          },
+          {
+            "regex": "CELULITE",
+            "valor": "CELULITE"
+          },
+          {
+            "regex": "COLANGIT",
+            "valor": "COLANGITE"
+          },
+          {
+            "regex": "COLECISTIT\\w*.*(PERFUR|ABSCESS|ABCESS|PERITON|BLOQUEAD)|PIOCOLECIST",
+            "valor": "COLECISTITE COMPLICADA"
+          },
+          {
+            "regex": "COLECISTIT",
+            "valor": "COLECISTITE"
+          },
+          {
+            "regex": "APENDICIT\\w*.*(PERFUR|ABSCESS|ABCESS|PERITON|SUPURA|GANGREN|PLASTRAO|COMPLIC)|(PERFUR|ABSCESS|ABCESS|PERITON)\\w*.*APENDIC",
+            "valor": "APENDICITE COMPLICADA"
+          },
+          {
+            "regex": "APENDICIT",
+            "valor": "APENDICITE NÃO COMPLICADA"
+          },
+          {
+            "regex": "DIVERTICUL\\w*.*(?<!NAO )(COMPLIC|PERFUR|ABSCESS|ABCESS|PERITON|FISTUL|HINCHEY\\s*(II|III|IV|2|3|4))",
+            "valor": "DIVERTICULITE COMPLICADA"
+          },
+          {
+            "regex": "DIVERTICUL\\w*.*(NAO COMPLIC|HINCHEY\\s*(0|I|1)\\b|\\bLEVE\\b)",
+            "valor": "DIVERTICULITE NÃO COMPLICADA"
+          },
+          {
+            "regex": "DIVERTICUL",
+            "valor": "DIVERTICULITE (GRAVIDADE NÃO INFORMADA)"
+          },
+          {
+            "regex": "PANCREAT\\w*.*(INFECT|INFEC\\w*|ABSCESS|ABCESS|\\bGAS\\b)|NECROSE PANCREAT\\w*.*INFEC",
+            "valor": "PANCREATITE NECROTIZANTE INFECTADA"
+          },
+          {
+            "regex": "AB?S?CESSO (INTRA[\\s-]?)?(ABDOMI|HEPATIC|PELVIC|SUBFRENIC|PERI[\\s-]?HEPAT|RETROPERITON|ESPLENIC|INTRACAVIT)|COLECAO (INTRA[\\s-]?)?(ABDOMI|CAVIT|PELVIC)",
+            "valor": "ABSCESSO INTRA-ABDOMINAL"
+          },
+          {
+            "regex": "(PERFURA\\w*|RUPTURA) (DE |DO )?ESOFAG|BOERHAAVE",
+            "valor": "PERFURAÇÃO DE ESÔFAGO"
+          },
+          {
+            "regex": "INFEC|INFECT|SEPSE|SEPTIC|PNM|PNEUMONIA|\\bPAV\\b|\\bITU\\b|\\bICS\\b|CORRENTE|MENINGITE|VENTRICULITE|OSTEOMI|ABSCESS|ABCESS|EMPIEMA|SECRECAO|PURULENT|CELULITE|PSEUDOARTROSE|BRONCOASPIRA|ENCEFALITE|CRIPTOCO|TUBERCUL|\\bTB\\b|\\bISC\\b|\\bIFO\\b|UROCULTURA",
+            "valor": null,
+            "descricao": "Daqui em diante, condições de profilaxia: só valem sem infecção estabelecida no diagnóstico."
+          },
+          {
+            "regex": "PANCREATIT",
+            "valor": "PANCREATITE SEM INFECÇÃO"
+          },
+          {
+            "regex": "LESAO INALATORIA|INALACAO DE FUMACA",
+            "valor": "LESÃO INALATÓRIA"
+          },
+          {
+            "regex": "QUEIMAD",
+            "valor": "QUEIMADURA (SEM INFECÇÃO)"
+          },
+          {
+            "regex": "(CRANI|CALOTA)\\w*.*(ABERT|EXPOST|PENETRANT)|(ABERT|EXPOST)\\w*.*(CRANI|CALOTA)|\\bTCE\\b.*(PENETRANT|EXPOSI|ABERT)|\\bFAF\\b.*CRANI",
+            "valor": "TRAUMA DE CRÂNIO ABERTO"
+          },
+          {
+            "regex": "{{FRATURA}}.*EXP\\w*.*{{FACE}}|{{FACE}}\\w*.*EXP\\w*",
+            "valor": "FRATURA DE FACE EXPOSTA"
+          },
+          {
+            "regex": "{{FRATURA}}.*{{FACE}}",
+            "valor": "FRATURA DE FACE FECHADA"
+          },
+          {
+            "regex": "{{FRATURA}}.*EXP\\w*.*((GA|GUSTILO[\\w\\s-]*|TIPO|GRAU)\\s*-?\\s*(III|3)|\\b(III|3)\\s*-?\\s*[ABC]\\b|\\bIII\\b)",
+            "valor": "FRATURA EXPOSTA GA III"
+          },
+          {
+            "regex": "{{FRATURA}}.*EXP\\w*.*((GA|GUSTILO[\\w\\s-]*|TIPO|GRAU)\\s*-?\\s*(II|2)\\b|\\bII\\b)",
+            "valor": "FRATURA EXPOSTA GA II"
+          },
+          {
+            "regex": "{{FRATURA}}.*EXP\\w*.*(GA|GUSTILO[\\w\\s-]*|TIPO|GRAU)\\s*-?\\s*(I|1)\\b",
+            "valor": "FRATURA EXPOSTA GA I"
+          },
+          {
+            "regex": "{{FRATURA}}.*EXP\\w*",
+            "valor": "FRATURA EXPOSTA (GRAU NÃO INFORMADO)"
+          },
+          {
+            "regex": "BASE D[EO] CRANIO.*(FISTULA|LIQUOR)|FISTULA LIQUORICA|RINOLIQUOR|OTOLIQUOR|RINORREIA|OTORREIA",
+            "valor": "FRATURA DE BASE DE CRÂNIO COM FÍSTULA LIQUÓRICA"
+          },
+          {
+            "regex": "PNEUMOENCEFALO",
+            "valor": "PNEUMOENCÉFALO TRAUMÁTICO"
+          },
+          {
+            "regex": "\\bTCE\\b|TRAUMA\\w* CRANI",
+            "valor": "TRAUMA DE CRÂNIO FECHADO"
+          },
+          {
+            "regex": "GLOBO OCULAR|TRAUMA OCULAR|PERFURA\\w* OCULAR|LACERA\\w* (DE )?CORNEA",
+            "valor": "LESÃO DO GLOBO OCULAR"
+          },
+          {
+            "regex": "CONTUSAO PULMONAR",
+            "valor": "CONTUSÃO PULMONAR"
+          },
+          {
+            "regex": "HEMO\\s*-?\\s*(PNEUMO)?TORAX|PNEUMOTORAX|DRENAGEM (DE )?TORA|DRENO DE TORAX|TRAUMA TORACIC",
+            "valor": "TRAUMA TORÁCICO COM DRENAGEM"
+          },
+          {
+            "regex": "(LESAO|TRAUMA) VASCULAR",
+            "valor": "LESÃO VASCULAR TRAUMÁTICA"
+          },
+          {
+            "regex": "ESPLENECTOMIA",
+            "valor": "ESPLENECTOMIA PÓS-TRAUMA"
+          },
+          {
+            "regex": "TRAUMA\\w* ABDOMI|\\b(FAF|FAB)\\b.*ABDOM|LESAO DE VISCERA|LAPAROTOMIA (POR|POS) TRAUMA|FERIMENTO\\w*.*ABDOM",
+            "valor": "TRAUMA ABDOMINAL"
+          },
+          {
+            "regex": "FERIMENTO|LACERA|\\bFAF\\b|\\bFAB\\b|ESMAGAMENTO|DESENLUVAMENTO|PERFURO",
+            "valor": "FERIMENTO DE ALTO RISCO"
+          }
+        ]
+      }
+    ],
+    "pertence": [
+      {
+        "campo": "Condição clínica (Trauma/PPM)",
+        "preenchido": true
+      }
+    ],
+    "resumo": "Condição clínica (Trauma/PPM)"
+  }
+}

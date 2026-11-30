@@ -1,0 +1,789 @@
+[
+  {
+    "nome": "Meningite comunitária <50 anos — CONFORME — Ceftriaxona + Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 35,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite comunitária <50 anos — CONFORME — Meropenem + Vancomicina (alternativa)",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 40,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "MEROPENEM": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite comunitária <50 anos — PARCIALMENTE CONFORME — sem Vancomicina",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 30,
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite comunitária <50 anos — PARCIALMENTE CONFORME — Vancomicina isolada (sem cobertura pneumocócica)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 45,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite comunitária <50 anos — NÃO CONFORME — Ampicilina isolada",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 42,
+      "antibióticos": {
+        "AMPICILINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite comunitária ≥50 anos — CONFORME — Ceftriaxona + Vancomicina + Ampicilina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 65,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "AMPICILINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite comunitária ≥50 anos — CONFORME — Meropenem + Vancomicina + Ampicilina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 70,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "AMPICILINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "MEROPENEM": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite comunitária ≥50 anos — PARCIALMENTE CONFORME — sem Ampicilina (Listeria não coberta)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 68,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite comunitária ≥50 anos — PARCIALMENTE CONFORME — sem Vancomicina",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 55,
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "AMPICILINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningoencefalite comunitária <50 anos — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGOENCEFALITE",
+      "IDADE": 38,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningoencefalite comunitária ≥50 anos — CONFORME (com Ampicilina)",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGOENCEFALITE",
+      "IDADE": 60,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "AMPICILINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "MEROPENEM": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Encefalite comunitária — CONFORME — Aciclovir",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "ENCEFALITE",
+      "IDADE": 52,
+      "antibióticos": {
+        "ACICLOVIR": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Encefalite viral — CONFORME — Aciclovir",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "ENCEFALITE VIRAL",
+      "IDADE": 48,
+      "antibióticos": {
+        "ACICLOVIR": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Encefalite comunitária — NÃO CONFORME — sem Aciclovir (só antibacteriano)",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "ENCEFALITE",
+      "IDADE": 52,
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Abscesso cerebral comunitário — CONFORME — Ceftriaxona + Metronidazol",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "ABSCESSO CEREBRAL",
+      "IDADE": 45,
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "METRONIDAZOL": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Abscesso cerebral comunitário — CONFORME — Meropenem + Metronidazol (alternativa)",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "ABSCESSO CEREBRAL",
+      "IDADE": 50,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "METRONIDAZOL": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Abscesso cerebral comunitário — PARCIALMENTE CONFORME — sem Metronidazol (anaeróbio não coberto)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "ABSCESSO CEREBRAL",
+      "IDADE": 45,
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Abscesso cerebral comunitário — PARCIALMENTE CONFORME — Metronidazol isolado (sem cobertura beta-lactâmico)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "ABSCESSO CEREBRAL",
+      "IDADE": 45,
+      "antibióticos": {
+        "METRONIDAZOL": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Neurossífilis — CONFORME — Penicilina Cristalina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "NEUROSSIFILIS",
+      "IDADE": 38,
+      "antibióticos": {
+        "BENZILPENICILIN": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Neurossífilis — CONFORME — Ceftriaxona (alternativa penicilina)",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "NEUROSSIFILIS",
+      "IDADE": 38,
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Neurossífilis (grafia com acento) — CONFORME — Penicilina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "NEUROSSÍFILIS",
+      "IDADE": 44,
+      "antibióticos": {
+        "BENZILPENICILIN": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Neurossífilis — NÃO CONFORME — Vancomicina (medicamento incorreto)",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "NEUROSSIFILIS",
+      "IDADE": 38,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Neurocriptococose — CONFORME — Anfotericina + Flucitosina (indução)",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "NEUROCRIPTOCOCOSE",
+      "IDADE": 40,
+      "antibióticos": {
+        "ANFOTERICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "FLUCITOSINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Neurocriptococose — PARCIALMENTE CONFORME — só Anfotericina (sem Flucitosina)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "NEUROCRIPTOCOCOSE",
+      "IDADE": 40,
+      "antibióticos": {
+        "ANFOTERICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Neurocriptococose — NÃO CONFORME — só Fluconazol (fase errada)",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "NEUROCRIPTOCOCOSE",
+      "IDADE": 40,
+      "antibióticos": {
+        "FLUCONAZOL": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite hospitalar — CONFORME — Cefepima + Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 55,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "CEFEPIMA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite hospitalar — CONFORME — Meropenem + Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 60,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "MEROPENEM": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite hospitalar — PARCIALMENTE CONFORME — Ceftriaxona (sem cobertura anti-Pseudomonas)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 60,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite hospitalar — PARCIALMENTE CONFORME — Cefepima isolada (sem Vancomicina)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 50,
+      "antibióticos": {
+        "CEFEPIMA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite hospitalar pós-neurocirurgia — CONFORME — Meropenem + Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Diagnóstico resposta": "MENINGITE POS NEUROCIRURGIA",
+      "IDADE": 58,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "MEROPENEM": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Ventriculite hospitalar — CONFORME — Cefepima + Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Diagnóstico resposta": "VENTRICULITE",
+      "IDADE": 48,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "CEFEPIMA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Ventriculite hospitalar — NÃO CONFORME — Oxacilina isolada",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Diagnóstico resposta": "VENTRICULITE",
+      "IDADE": 48,
+      "antibióticos": {
+        "OXACILINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Abscesso cerebral hospitalar — CONFORME — Meropenem + Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Diagnóstico resposta": "ABSCESSO CEREBRAL",
+      "IDADE": 62,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "MEROPENEM": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Abscesso cerebral hospitalar — NÃO CONFORME — Ceftriaxona + Metronidazol (esquema comunitário)",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Diagnóstico resposta": "ABSCESSO CEREBRAL",
+      "IDADE": 62,
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "METRONIDAZOL": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "ISC SNC — CONFORME — Meropenem + Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "INFECÇÃO DE SÍTIO CIRÚRGICO",
+      "Diagnóstico resposta": "VENTRICULITE",
+      "IDADE": 55,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "MEROPENEM": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Infecção de FO hospitalar — CONFORME — Cefepima + Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Diagnóstico resposta": "INFECÇÃO DE FO",
+      "IDADE": 50,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "CEFEPIMA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite comunitária — idade exata 49 anos (<50) — CONFORME sem Ampicilina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 49,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Meningite comunitária — idade exata 50 anos (≥50) — PARCIALMENTE CONFORME sem Ampicilina",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "MENINGITE",
+      "IDADE": 50,
+      "antibióticos": {
+        "VANCOMICINA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        },
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Diagnóstico não mapeado — retorna sem regra aplicável",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "Topografia resposta": "SISTEMA NERVOSO CENTRAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Diagnóstico resposta": "DIAGNÓSTICO DESCONHECIDO",
+      "IDADE": 30,
+      "antibióticos": {}
+    }
+  }
+]

@@ -1,0 +1,558 @@
+[
+  {
+    "nome": "Fratura exposta GA III — CONFORME — Cefazolina + Gentamicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "FRATURA EXPOSTA GA III",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "CEFAZOLINA": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null
+        },
+        "GENTAMICINA": {
+          "dose_em_g": "0.32g",
+          "frequência": "24 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Fratura exposta GA III — CONFORME — Clindamicina + Gentamicina (2ª opção)",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "FRATURA EXPOSTA GA III",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "CLINDAMICINA": {
+          "dose_em_g": "0.9g",
+          "frequência": "8 horas",
+          "duração": null
+        },
+        "GENTAMICINA": {
+          "dose_em_g": "0.32g",
+          "frequência": "24 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Fratura exposta GA III — PARCIALMENTE CONFORME — Cefazolina sem Gentamicina",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "FRATURA EXPOSTA GA III",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "CEFAZOLINA": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Fratura exposta GA I — CONFORME — Cefazolina 2g 8/8h",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "FRATURA EXPOSTA GA I",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "CEFAZOLINA": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Fratura exposta GA I — PARCIALMENTE CONFORME — Cefazolina 1g 6/6h",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "FRATURA EXPOSTA GA I",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "CEFAZOLINA": {
+          "dose_em_g": "1g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Fratura exposta sem grau — NÃO CONFORME — Ampicilina/Sulbactam (fora da diretriz)",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "FRATURA EXPOSTA (GRAU NÃO INFORMADO)",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "AMPICILINA + SULBACTAM": {
+          "dose_em_g": "3g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Trauma de crânio aberto — CONFORME — Ceftriaxona + Metronidazol 6/6h",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "TRAUMA DE CRÂNIO ABERTO",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null
+        },
+        "METRONIDAZOL": {
+          "dose_em_g": "0.5g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Trauma de crânio aberto — PARCIALMENTE CONFORME — Ceftriaxona 2g 12/12h (dose de meningite)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "TRAUMA DE CRÂNIO ABERTO",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "12 horas",
+          "duração": null
+        },
+        "METRONIDAZOL": {
+          "dose_em_g": "0.5g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Fratura de face exposta — CONFORME — Ampicilina/Sulbactam",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "FRATURA DE FACE EXPOSTA",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "AMPICILINA + SULBACTAM": {
+          "dose_em_g": "3g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Fratura de face exposta — NÃO CONFORME — Ampicilina sem sulbactam",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "FRATURA DE FACE EXPOSTA",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "AMPICILINA": {
+          "dose_em_g": "1g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Esplenectomia pós-trauma — CONFORME — Amoxicilina VO (2ª opção)",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "ESPLENECTOMIA PÓS-TRAUMA",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "AMOXICILINA": {
+          "dose_em_g": "0.5g",
+          "frequência": "8 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Contusão pulmonar — NÃO CONFORME — antibiótico sem indicação",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "CONTUSÃO PULMONAR",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Contusão pulmonar — CONFORME — sem antibiótico",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "CONTUSÃO PULMONAR",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {}
+    }
+  },
+  {
+    "nome": "Colangite — CONFORME — Piperacilina/Tazobactam",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "COLANGITE",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "PIPERACILINA + TAZOBACTAM": {
+          "dose_em_g": "4.5g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Colangite — NÃO CONFORME — Ampicilina/Sulbactam",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "COLANGITE",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "AMPICILINA + SULBACTAM": {
+          "dose_em_g": "3g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Colecistite — CONFORME — Gentamicina + Metronidazol 8/8h (2ª opção)",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "COLECISTITE",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "GENTAMICINA": {
+          "dose_em_g": "0.32g",
+          "frequência": "24 horas",
+          "duração": null
+        },
+        "METRONIDAZOL": {
+          "dose_em_g": "0.5g",
+          "frequência": "8 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Apendicite complicada — PARCIALMENTE CONFORME — Ampicilina/Sulbactam sem Gentamicina",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "APENDICITE COMPLICADA",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "AMPICILINA + SULBACTAM": {
+          "dose_em_g": "3g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Diverticulite complicada — CONFORME — Meropenem",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "DIVERTICULITE COMPLICADA",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pancreatite sem infecção — NÃO CONFORME — Meropenem profilático",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "PANCREATITE SEM INFECÇÃO",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pancreatite necrotizante infectada — CONFORME — Ceftriaxona + Metronidazol",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "PANCREATITE NECROTIZANTE INFECTADA",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null
+        },
+        "METRONIDAZOL": {
+          "dose_em_g": "0.5g",
+          "frequência": "8 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Abscesso intra-abdominal comunitário sem sepse — CONFORME — Ertapenem",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "ABSCESSO INTRA-ABDOMINAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "ERTAPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "24 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Abscesso intra-abdominal hospitalar — NÃO CONFORME — Ertapenem (esquema leve)",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "ABSCESSO INTRA-ABDOMINAL",
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "ERTAPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "24 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Abscesso intra-abdominal comunitário com sepse — CONFORME — Piperacilina/Tazobactam",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "ABSCESSO INTRA-ABDOMINAL",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": true,
+      "antibióticos": {
+        "PIPERACILINA + TAZOBACTAM": {
+          "dose_em_g": "4.5g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Erisipela — CONFORME — Amoxicilina",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "ERISIPELA",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "AMOXICILINA": {
+          "dose_em_g": "0.5g",
+          "frequência": "8 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Celulite — CONFORME — Cefalexina",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "CELULITE",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "CEFALEXINA": {
+          "dose_em_g": "0.5g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Celulite — NÃO CONFORME — Ampicilina/Sulbactam EV (diretriz só traz esquema VO)",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "CELULITE",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "AMPICILINA + SULBACTAM": {
+          "dose_em_g": "3g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Fasciíte necrotizante tipo I (Fournier) — CONFORME — Meropenem",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "FASCIÍTE NECROTIZANTE TIPO I",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Fasciíte necrotizante tipo II — CONFORME — Penicilina cristalina + Clindamicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "FASCIÍTE NECROTIZANTE TIPO II",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "BENZILPENICILIN": {
+          "dose_em_g": null,
+          "frequência": "4 horas",
+          "duração": null
+        },
+        "CLINDAMICINA": {
+          "dose_em_g": "0.9g",
+          "frequência": "8 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Fasciíte necrotizante tipo II — PARCIALMENTE CONFORME — Penicilina sem Clindamicina",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": "FASCIÍTE NECROTIZANTE TIPO II",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "BENZILPENICILIN": {
+          "dose_em_g": null,
+          "frequência": "4 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Diagnóstico sem condição da diretriz (ex.: pé diabético) — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "IDADE": 40,
+      "Condição clínica (Trauma/PPM)": null,
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "PIPERACILINA + TAZOBACTAM": {
+          "dose_em_g": "4.5g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Paciente pediátrico — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "IDADE": 10,
+      "Condição clínica (Trauma/PPM)": "COLANGITE",
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "antibióticos": {
+        "PIPERACILINA + TAZOBACTAM": {
+          "dose_em_g": "4.5g",
+          "frequência": "6 horas",
+          "duração": null
+        }
+      }
+    }
+  }
+]

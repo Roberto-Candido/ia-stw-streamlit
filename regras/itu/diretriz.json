@@ -1,0 +1,54 @@
+{
+  "nome": "ITU — genito urinário baixo e alto",
+  "fonte": "MANUAL ITU r3 2023, seções 5.1 (definições e fatores de risco) e 5.3 (tratamento). Árvore remontada contra o manual em 24/11/2026 (a primeira versão foi gerada por LLM).",
+  "regras": "regras.json",
+  "casos": "casos.json",
+  "documento": "docs/diretrizes_completas/MANUAL ITU r3 2023.docx",
+  "avaliar_posologia": true,
+  "observacao": "Avalia a escolha do antibiótico, a dose, a frequência e a via. A duração fica informativa (_duracao em cada folha), porque a ficha não a traz.",
+  "decisoes_de_leitura": [
+    "Só tratamento empírico: o manual define esquemas empíricos; tratamento guiado por urocultura (Empírico = NÃO) depende do antibiograma e fica SEM REGRA.",
+    "Cistite comunitária é complicada com qualquer fator de risco do manual que a ficha registra: sonda vesical, antibiótico prévio, internação nos últimos 90 dias (internação prolongada < 3 meses) ou hemodiálise. Antibiótico prévio da ficha não diz o espectro nem o prazo; é tratado como o 'uso prévio de antimicrobiano de largo espectro nos últimos 3 meses' do manual.",
+    "Cistite em homem é complicada: o manual põe a orientação de avaliar prostatite dentro de 'cistite complicada'.",
+    "Cistite hospitalar é complicada: o esquema de cistite não complicada do manual é só para paciente comunitário.",
+    "Pielonefrite comunitária com fator de risco aceita Ceftriaxona ou Meropenem: o manual escolhe pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR.",
+    "Pielonefrite hospitalar sem sepse: Meropenem 1 a 2g 8/8h obrigatório e Amicacina opcional. O manual usa 1g e admite 2g + Amicacina para internados/unidade crítica com múltiplos esquemas; como as duas doses são aceitas, passagem por UTI e esquemas prévios não mudam o veredito e não são perguntados.",
+    "Via: o manual só fixa via oral para Nitrofurantoína e Fosfomicina; os demais esquemas são de 'terapia venosa' (cistite complicada: venosa por 48h, depois oral pela urocultura), então são conferidos como EV. A troca para via oral guiada pela urocultura é tratamento guiado, fora desta árvore.",
+    "Ceftriaxona '2g/dia' do manual é dose diária: aceita 2g 24/24h ou 1g 12/12h (a forma mais prescrita no hospital).",
+    "Gentamicina e Amicacina são doses por peso (mg/kg/dia): só frequência e via são conferidas, a dose fica informativa.",
+    "Sepse/choque séptico na pielonefrite: Meropenem + Amicacina para qualquer origem (o manual não separa por origem; a orientação NUCIH 2020, mais antiga, só trata a hospitalar).",
+    "Caso extremo para o médico (AVALIAÇÃO MÉDICA): ITU baixa com critérios de sepse, que contradiz a definição de ITU baixa do manual.",
+    "Não avaliados por falta do dado na ficha: gravidez, diabetes mal controlado, bexiga neurogênica, obstrução, imunossupressão, colonização prévia por MDR e neoplasia em quimio/radioterapia (todos fatores de ITU complicada no manual)."
+  ],
+  "dataset": {
+    "campos": {
+      "texto": {
+        "Topografia": "Topografia resposta",
+        "Origem da infecção": "Tipo de infecção resposta",
+        "Sexo": "TP_SEXO"
+      },
+      "booleano": {
+        "Empírico": "Empírico",
+        "Sepse": "Critérios de sepse SIM resposta",
+        "Sonda vesical de demora": "Paciente com sonda vesical de demora",
+        "Antibiótico prévio": "Antibióticos prévios SIM",
+        "Internação nos últimos 90 dias": "Internação últimos 90 dias SIM",
+        "Hemodiálise": "Paciente em hemodiálise resposta"
+      },
+      "numero": {
+        "Dias de internação": "DIAS_INTERNADO"
+      }
+    },
+    "_nota_dataset": "Dias de internação não é usado pela árvore: fica declarado para o pivot (src/extracao/pivot.py) continuar convertendo DIAS_INTERNADO em número para o motor legado e as comparações.",
+    "pertence": [
+      {
+        "campo": "Topografia",
+        "em": [
+          "GENITO URINÁRIO BAIXO",
+          "GENITO URINÁRIO ALTO"
+        ]
+      }
+    ],
+    "resumo": "Topografia"
+  }
+}

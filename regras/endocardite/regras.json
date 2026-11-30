@@ -1,0 +1,659 @@
+{
+    "branching_field": "Diagnóstico resposta",
+    "values": {
+        "ENDOCARDITE INFECCIOSA": {
+            "branching_field": "tipo_valva",
+            "values": {
+                "NATIVA": {
+                    "tratamento_proposto": {
+                        "any_one_of_required_medicines": [
+                            {
+                                "all_required_medicines": {
+                                    "Vancomicina": {
+                                        "dose_ataque": "30mg/kg",
+                                        "dose_em_g": "15mg/kg",
+                                        "frequência": "12 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Ceftriaxona": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "24 horas",
+                                        "duração": "6 semanas"
+                                    }
+                                }
+                            },
+                            {
+                                "all_required_medicines": {
+                                    "Vancomicina": {
+                                        "dose_ataque": "30mg/kg",
+                                        "dose_em_g": "15mg/kg",
+                                        "frequência": "12 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Gentamicina": {
+                                        "dose_em_g": "1mg/kg",
+                                        "frequência": "8 horas",
+                                        "duração": "6 semanas"
+                                    }
+                                }
+                            },
+                            {
+                                "all_required_medicines": {
+                                    "Oxacilina": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "4 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Ampicilina": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "4 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Gentamicina": {
+                                        "dose_em_g": "1mg/kg",
+                                        "frequência": "8 horas",
+                                        "duração": "14 dias"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                "PRÓTESE": {
+                    "branching_field": "meses_desde_cirurgia_valvar",
+                    "values": {
+                        "<12": {
+                            "tratamento_proposto": {
+                                "any_one_of_required_medicines": [
+                                    {
+                                        "observação": "Rifampicina 300mg VO 8/8h por 6 semanas consta na diretriz mas é indisponível — validar apenas vancomicina+gentamicina",
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Gentamicina": {
+                                                "dose_em_g": "1mg/kg",
+                                                "frequência": "8 horas",
+                                                "duração": "14 dias"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Meropenem": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "8 horas",
+                                                "duração": "6 semanas"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        ">=12": {
+                            "tratamento_proposto": {
+                                "any_one_of_required_medicines": [
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Ceftriaxona": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "24 horas",
+                                                "duração": "6 semanas"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Gentamicina": {
+                                                "dose_em_g": "1mg/kg",
+                                                "frequência": "8 horas",
+                                                "duração": "6 semanas"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Oxacilina": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "4 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Ampicilina": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "4 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Gentamicina": {
+                                                "dose_em_g": "1mg/kg",
+                                                "frequência": "8 horas",
+                                                "duração": "14 dias"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        "DESCONHECIDO": {
+                            "tratamento_proposto": {
+                                "any_one_of_required_medicines": [
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Ceftriaxona": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "24 horas",
+                                                "duração": "6 semanas"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Gentamicina": {
+                                                "dose_em_g": "1mg/kg",
+                                                "frequência": "8 horas",
+                                                "duração": "6 semanas"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Oxacilina": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "4 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Ampicilina": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "4 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Gentamicina": {
+                                                "dose_em_g": "1mg/kg",
+                                                "frequência": "8 horas",
+                                                "duração": "14 dias"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Gentamicina": {
+                                                "dose_em_g": "1mg/kg",
+                                                "frequência": "8 horas",
+                                                "duração": "14 dias"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Meropenem": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "8 horas",
+                                                "duração": "6 semanas"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "NÃO INFORMADA": {
+                    "tratamento_proposto": {
+                        "any_one_of_required_medicines": [
+                            {
+                                "all_required_medicines": {
+                                    "Vancomicina": {
+                                        "dose_ataque": "30mg/kg",
+                                        "dose_em_g": "15mg/kg",
+                                        "frequência": "12 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Ceftriaxona": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "24 horas",
+                                        "duração": "6 semanas"
+                                    }
+                                }
+                            },
+                            {
+                                "all_required_medicines": {
+                                    "Vancomicina": {
+                                        "dose_ataque": "30mg/kg",
+                                        "dose_em_g": "15mg/kg",
+                                        "frequência": "12 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Gentamicina": {
+                                        "dose_em_g": "1mg/kg",
+                                        "frequência": "8 horas",
+                                        "duração": "6 semanas"
+                                    }
+                                }
+                            },
+                            {
+                                "all_required_medicines": {
+                                    "Oxacilina": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "4 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Ampicilina": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "4 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Gentamicina": {
+                                        "dose_em_g": "1mg/kg",
+                                        "frequência": "8 horas",
+                                        "duração": "14 dias"
+                                    }
+                                }
+                            },
+                            {
+                                "all_required_medicines": {
+                                    "Vancomicina": {
+                                        "dose_ataque": "30mg/kg",
+                                        "dose_em_g": "15mg/kg",
+                                        "frequência": "12 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Gentamicina": {
+                                        "dose_em_g": "1mg/kg",
+                                        "frequência": "8 horas",
+                                        "duração": "14 dias"
+                                    }
+                                }
+                            },
+                            {
+                                "all_required_medicines": {
+                                    "Vancomicina": {
+                                        "dose_ataque": "30mg/kg",
+                                        "dose_em_g": "15mg/kg",
+                                        "frequência": "12 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Meropenem": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "8 horas",
+                                        "duração": "6 semanas"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "ENDOCARDITE": {
+            "branching_field": "tipo_valva",
+            "values": {
+                "NATIVA": {
+                    "tratamento_proposto": {
+                        "any_one_of_required_medicines": [
+                            {
+                                "all_required_medicines": {
+                                    "Vancomicina": {
+                                        "dose_ataque": "30mg/kg",
+                                        "dose_em_g": "15mg/kg",
+                                        "frequência": "12 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Ceftriaxona": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "24 horas",
+                                        "duração": "6 semanas"
+                                    }
+                                }
+                            },
+                            {
+                                "all_required_medicines": {
+                                    "Vancomicina": {
+                                        "dose_ataque": "30mg/kg",
+                                        "dose_em_g": "15mg/kg",
+                                        "frequência": "12 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Gentamicina": {
+                                        "dose_em_g": "1mg/kg",
+                                        "frequência": "8 horas",
+                                        "duração": "6 semanas"
+                                    }
+                                }
+                            },
+                            {
+                                "all_required_medicines": {
+                                    "Oxacilina": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "4 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Ampicilina": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "4 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Gentamicina": {
+                                        "dose_em_g": "1mg/kg",
+                                        "frequência": "8 horas",
+                                        "duração": "14 dias"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                "PRÓTESE": {
+                    "branching_field": "meses_desde_cirurgia_valvar",
+                    "values": {
+                        "<12": {
+                            "tratamento_proposto": {
+                                "any_one_of_required_medicines": [
+                                    {
+                                        "observação": "Rifampicina 300mg VO 8/8h por 6 semanas consta na diretriz mas é indisponível — validar apenas vancomicina+gentamicina",
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Gentamicina": {
+                                                "dose_em_g": "1mg/kg",
+                                                "frequência": "8 horas",
+                                                "duração": "14 dias"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Meropenem": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "8 horas",
+                                                "duração": "6 semanas"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        ">=12": {
+                            "tratamento_proposto": {
+                                "any_one_of_required_medicines": [
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Ceftriaxona": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "24 horas",
+                                                "duração": "6 semanas"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Gentamicina": {
+                                                "dose_em_g": "1mg/kg",
+                                                "frequência": "8 horas",
+                                                "duração": "6 semanas"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Oxacilina": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "4 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Ampicilina": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "4 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Gentamicina": {
+                                                "dose_em_g": "1mg/kg",
+                                                "frequência": "8 horas",
+                                                "duração": "14 dias"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        "DESCONHECIDO": {
+                            "tratamento_proposto": {
+                                "any_one_of_required_medicines": [
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Ceftriaxona": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "24 horas",
+                                                "duração": "6 semanas"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Gentamicina": {
+                                                "dose_em_g": "1mg/kg",
+                                                "frequência": "8 horas",
+                                                "duração": "6 semanas"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Oxacilina": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "4 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Ampicilina": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "4 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Gentamicina": {
+                                                "dose_em_g": "1mg/kg",
+                                                "frequência": "8 horas",
+                                                "duração": "14 dias"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Gentamicina": {
+                                                "dose_em_g": "1mg/kg",
+                                                "frequência": "8 horas",
+                                                "duração": "14 dias"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "all_required_medicines": {
+                                            "Vancomicina": {
+                                                "dose_ataque": "30mg/kg",
+                                                "dose_em_g": "15mg/kg",
+                                                "frequência": "12 horas",
+                                                "duração": "6 semanas"
+                                            },
+                                            "Meropenem": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "8 horas",
+                                                "duração": "6 semanas"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "NÃO INFORMADA": {
+                    "tratamento_proposto": {
+                        "any_one_of_required_medicines": [
+                            {
+                                "all_required_medicines": {
+                                    "Vancomicina": {
+                                        "dose_ataque": "30mg/kg",
+                                        "dose_em_g": "15mg/kg",
+                                        "frequência": "12 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Ceftriaxona": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "24 horas",
+                                        "duração": "6 semanas"
+                                    }
+                                }
+                            },
+                            {
+                                "all_required_medicines": {
+                                    "Vancomicina": {
+                                        "dose_ataque": "30mg/kg",
+                                        "dose_em_g": "15mg/kg",
+                                        "frequência": "12 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Gentamicina": {
+                                        "dose_em_g": "1mg/kg",
+                                        "frequência": "8 horas",
+                                        "duração": "6 semanas"
+                                    }
+                                }
+                            },
+                            {
+                                "all_required_medicines": {
+                                    "Oxacilina": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "4 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Ampicilina": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "4 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Gentamicina": {
+                                        "dose_em_g": "1mg/kg",
+                                        "frequência": "8 horas",
+                                        "duração": "14 dias"
+                                    }
+                                }
+                            },
+                            {
+                                "all_required_medicines": {
+                                    "Vancomicina": {
+                                        "dose_ataque": "30mg/kg",
+                                        "dose_em_g": "15mg/kg",
+                                        "frequência": "12 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Gentamicina": {
+                                        "dose_em_g": "1mg/kg",
+                                        "frequência": "8 horas",
+                                        "duração": "14 dias"
+                                    }
+                                }
+                            },
+                            {
+                                "all_required_medicines": {
+                                    "Vancomicina": {
+                                        "dose_ataque": "30mg/kg",
+                                        "dose_em_g": "15mg/kg",
+                                        "frequência": "12 horas",
+                                        "duração": "6 semanas"
+                                    },
+                                    "Meropenem": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "8 horas",
+                                        "duração": "6 semanas"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

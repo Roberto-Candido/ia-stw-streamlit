@@ -1,0 +1,578 @@
+[
+  {
+    "nome": "5.6.1 Comunitária — CONFORME — Pip/tazo + Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": false,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "PIPERACILINA + TAZOBACTAM": {
+          "dose_em_g": "4.5g",
+          "frequência": "6 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.1 Comunitária — CONFORME — Cefepima + Vancomicina (opção)",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": false,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "CEFEPIMA": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.1 Comunitária — CONFORME — Pip/tazo + Daptomicina (IRA/farmacodermia)",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": false,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "PIPERACILINA + TAZOBACTAM": {
+          "dose_em_g": "4.5g",
+          "frequência": "6 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "DAPTOMICINA": {
+          "dose_em_g": "0.5g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.1 Comunitária — PARCIALMENTE CONFORME — Pip/tazo sem cobertura para Gram-positivo",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": false,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "PIPERACILINA + TAZOBACTAM": {
+          "dose_em_g": "4.5g",
+          "frequência": "6 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.1 Comunitária — PARCIALMENTE CONFORME — Meropenem + Vancomicina (esquema hospitalar)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": false,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.1 Comunitária — PARCIALMENTE CONFORME — Cefepima 1g 12/12h (dose/intervalo)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": false,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "CEFEPIMA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.1 Comunitária com antibiótico prévio — NÃO CONFORME — fora do cenário 5.6.1",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "COMUNITÁRIA",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": true,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "PIPERACILINA + TAZOBACTAM": {
+          "dose_em_g": "4.5g",
+          "frequência": "6 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.2 Hospitalar sem sepse — CONFORME — Meropenem 1g + Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": true,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.2 Hospitalar sem sepse — CONFORME — Meropenem 1g + Daptomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": true,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "DAPTOMICINA": {
+          "dose_em_g": "0.5g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.2 Hospitalar sem sepse — PARCIALMENTE CONFORME — Meropenem isolado",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": true,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.2 Hospitalar sem sepse — PARCIALMENTE CONFORME — Pip/tazo + Vancomicina",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": true,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "PIPERACILINA + TAZOBACTAM": {
+          "dose_em_g": "4.5g",
+          "frequência": "6 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.2 Hospitalar sem sepse e sem antibiótico prévio — NÃO CONFORME — fora do cenário",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": false,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.3 Hospitalar com sepse — CONFORME — Meropenem 2g + Vancomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": true,
+      "Antibióticos prévios SIM": true,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.3 Hospitalar com sepse — CONFORME — Meropenem 2g + Vancomicina + Amicacina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": true,
+      "Antibióticos prévios SIM": true,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "AMICACINA": {
+          "dose_em_g": "1g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.3 Hospitalar com sepse, colonização MDR — CONFORME — Meropenem 2g + Daptomicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": true,
+      "Antibióticos prévios SIM": false,
+      "Colonização por MDR": true,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "DAPTOMICINA": {
+          "dose_em_g": "0.5g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.3 Hospitalar com sepse — PARCIALMENTE CONFORME — Meropenem 1g (subdose)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": true,
+      "Antibióticos prévios SIM": true,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "5.6.3 Hospitalar com sepse — NÃO CONFORME — sem antibiótico prévio nem MDR",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": true,
+      "Antibióticos prévios SIM": false,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Sem cateter venoso central — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": false,
+      "Empírico": true,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": false,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Terapia guiada por cultura — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": false,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": false,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "OXACILINA": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Paciente pediátrico (doses da diretriz são de adulto) — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 8,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "HOSPITALAR",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": true,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Infecção de sítio cirúrgico — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "Topografia resposta": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+      "IDADE": 60,
+      "Paciente com cateter venoso central": true,
+      "Empírico": true,
+      "Tipo de infecção resposta": "INFECÇÃO DE SÍTIO CIRÚRGICO",
+      "Critérios de sepse SIM resposta": false,
+      "Antibióticos prévios SIM": false,
+      "Colonização por MDR": false,
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "VANCOMICINA": {
+          "dose_em_g": "1g",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  }
+]

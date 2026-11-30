@@ -1,0 +1,108 @@
+{
+  "nome": "Neuroinfecções (SNC)",
+  "regras": "regras.json",
+  "casos": "casos.json",
+  "documento": "docs/diretrizes_completas/Manual de Neuroinfecções.docx",
+  "fonte": "Manual de Neuroinfecções (terapia empírica)",
+  "dataset": {
+    "campos": {
+      "texto": {
+        "Topografia resposta": "Topografia resposta",
+        "Tipo de infecção resposta": "Tipo de infecção resposta"
+      },
+      "booleano": {
+        "Empírico": "Empírico"
+      },
+      "numero": {
+        "IDADE": "IDADE"
+      }
+    },
+    "derivados": [
+      {
+        "campo": "Diagnóstico resposta",
+        "descricao": "Normaliza o diagnóstico em texto livre para os valores da árvore (MENINGITE, ABSCESSO CEREBRAL, VENTRICULITE...). Profilaxia, trauma de crânio (avaliado pela diretriz de trauma), tuberculose e pneumonia ficam sem valor; a primeira regra que casar vence.",
+        "tipo": "classificacao",
+        "fontes": [
+          "Diagnóstico resposta"
+        ],
+        "regras": [
+          {
+            "regex": "PROFILA|FRATURA|FRATUTA|\\bFTX\\b|\\bTCE\\b|\\bPAF\\b|TUBERCUL|PNEUMONIA|\\bPNM\\b|CELULITE|CELUTITE",
+            "valor": null
+          },
+          {
+            "regex": "NEUROCRIPTO|MENINGITE CRIPTOCOC",
+            "valor": "NEUROCRIPTOCOCOSE"
+          },
+          {
+            "regex": "NEUROTOXO",
+            "valor": "NEUROTOXOPLASMOSE"
+          },
+          {
+            "regex": "NEUROSS?IFILIS",
+            "valor": "NEUROSSIFILIS"
+          },
+          {
+            "regex": "VENTRICULITE",
+            "valor": "VENTRICULITE"
+          },
+          {
+            "regex": "EMPIEM\\w* EXTRA\\w*DURA",
+            "valor": "EMPIEMA EXTRADURAL"
+          },
+          {
+            "regex": "EMPIEM",
+            "valor": "EMPIEMA CEREBRAL"
+          },
+          {
+            "regex": "AB?S?CESSO|CEREBRITE",
+            "valor": "ABSCESSO CEREBRAL"
+          },
+          {
+            "regex": "MENINGITE (POS|PO)\\b|MENINGITE POS[ -]?(OP|NEURO)",
+            "valor": "MENINGITE POS NEUROCIRURGIA"
+          },
+          {
+            "regex": "MENINGOENCEFALITE VIRAL|ENCEFALITE (VIRAL|HERPETICA)",
+            "valor": "ENCEFALITE VIRAL"
+          },
+          {
+            "regex": "MENINGOENCEFALITE",
+            "valor": "MENINGOENCEFALITE"
+          },
+          {
+            "regex": "ENCEFALITE",
+            "valor": "ENCEFALITE"
+          },
+          {
+            "regex": "MENINGITE BACTERI",
+            "valor": "MENINGITE BACTERIANA"
+          },
+          {
+            "regex": "MENINGITE",
+            "valor": "MENINGITE"
+          },
+          {
+            "regex": "INFECCAO (DE |DA )?(F\\.?O\\b|FERIDA OPERATORIA)|INFECCAO TARDIA DE FO|\\bIFO\\b",
+            "valor": "INFECCAO DE FO"
+          },
+          {
+            "regex": "\\bISC\\b|INFECCAO DE SITIO CIRURGICO",
+            "valor": "ISC"
+          }
+        ]
+      }
+    ],
+    "pertence": [
+      {
+        "campo": "Topografia resposta",
+        "igual": "SISTEMA NERVOSO CENTRAL"
+      },
+      {
+        "campo": "Empírico",
+        "igual": true
+      }
+    ],
+    "resumo": "Diagnóstico resposta"
+  }
+}

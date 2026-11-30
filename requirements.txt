@@ -1,0 +1,11 @@
+# Portal CCIH no Streamlit: dados fictícios, sem banco
+streamlit==1.67.0
+plotly==7.1.0
+pandas
+numpy
+openpyxl
+python-dotenv
+pymysql
+# importados pelo motor (src/motor/fallback_llm.py, veredito_llm.py), sem uso no portal
+python-docx
+google-genai

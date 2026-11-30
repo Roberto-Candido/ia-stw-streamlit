@@ -1,0 +1,826 @@
+[
+  {
+    "nome": "Cistite não complicada (mulher comunitária sem fator de risco) — Nitrofurantoína — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "NITROFURANTOINA": {
+          "dose_em_g": "100mg",
+          "frequência": "6 horas",
+          "duração": null,
+          "via": "VO - ORAL"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite não complicada — Fosfomicina + Ceftriaxona (extra não penaliza) — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "FOSFOMICINA": {
+          "dose_em_g": "3g",
+          "frequência": "dose única",
+          "duração": null,
+          "via": "VO - ORAL"
+        },
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite não complicada — Amoxicilina — NÃO CONFORME",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "AMOXICILINA": {
+          "dose_em_g": "500mg",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "VO - ORAL"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite não complicada — Ceftriaxona isolada (esquema de cistite complicada) — NÃO CONFORME",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite complicada por sonda vesical — Ceftriaxona — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": true,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite complicada por antibiótico prévio — Gentamicina — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": true,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "GENTAMICINA": {
+          "dose_em_g": "320mg",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite complicada por internação nos últimos 90 dias — Ceftazidima — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": true,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTAZIDIMA": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite complicada por hemodiálise — Nitrofurantoína — NÃO CONFORME",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": true,
+      "Sexo": "F",
+      "antibióticos": {
+        "NITROFURANTOINA": {
+          "dose_em_g": "100mg",
+          "frequência": "6 horas",
+          "duração": null,
+          "via": "VO - ORAL"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite em homem — Ceftriaxona + Ciprofloxacino (fluoroquinolona não recomendada) — PARCIALMENTE CONFORME",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "M",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "CIPROFLOXACINO": {
+          "dose_em_g": "500mg",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "VO - ORAL"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite em homem — Ciprofloxacino isolado — NÃO CONFORME",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "M",
+      "antibióticos": {
+        "CIPROFLOXACINO": {
+          "dose_em_g": "500mg",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "VO - ORAL"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite hospitalar — Ceftriaxona — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "HOSPITALAR",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite hospitalar — Fosfomicina — NÃO CONFORME",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "HOSPITALAR",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "FOSFOMICINA": {
+          "dose_em_g": "3g",
+          "frequência": "dose única",
+          "duração": null,
+          "via": "VO - ORAL"
+        }
+      }
+    }
+  },
+  {
+    "nome": "ITU baixa com sepse — contradiz a definição de ITU baixa — AVALIAÇÃO MÉDICA",
+    "esperado": "AVALIAÇÃO MÉDICA",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": true,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "AMICACINA": {
+          "dose_em_g": "1g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite com sepse — Meropenem 2g + Amicacina — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": true,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "AMICACINA": {
+          "dose_em_g": "1g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite com sepse — Meropenem 2g sem Amicacina — PARCIALMENTE CONFORME",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": true,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite hospitalar com sepse — Meropenem 2g + Amicacina — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": true,
+      "Origem da infecção": "HOSPITALAR",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "AMICACINA": {
+          "dose_em_g": "1g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite com sepse — Meropenem 1g (dose menor que a da sepse) + Amicacina — PARCIALMENTE CONFORME",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": true,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "AMICACINA": {
+          "dose_em_g": "1g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite comunitária sem fator de risco — Ceftriaxona — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite comunitária sem fator de risco — Meropenem — NÃO CONFORME",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite comunitária com internação nos últimos 90 dias — Meropenem — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": true,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite comunitária com antibiótico prévio — Ceftriaxona — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": true,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite comunitária com sonda vesical — Ciprofloxacino — NÃO CONFORME",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": true,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CIPROFLOXACINO": {
+          "dose_em_g": "500mg",
+          "frequência": "12 horas",
+          "duração": null,
+          "via": "VO - ORAL"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite hospitalar — Meropenem — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "HOSPITALAR",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "1g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite hospitalar — Meropenem 2g + Amicacina (unidade crítica) — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "HOSPITALAR",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "MEROPENEM": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        },
+        "AMICACINA": {
+          "dose_em_g": "1g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite hospitalar — Ceftriaxona — NÃO CONFORME",
+    "esperado": "NÃO CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "HOSPITALAR",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite complicada por sonda — Ceftazidima 2g de 4/4h por via oral — PARCIALMENTE CONFORME",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": true,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTAZIDIMA": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "7",
+          "via": "VO - ORAL"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite complicada por sonda — Ceftriaxona sem posologia informada — PARCIALMENTE CONFORME",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": true,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": null,
+          "frequência": null,
+          "duração": null,
+          "via": null
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite não complicada — Nitrofurantoína 100mg 8/8h (frequência divergente) — PARCIALMENTE CONFORME",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "NITROFURANTOINA": {
+          "dose_em_g": "100mg",
+          "frequência": "8 horas",
+          "duração": null,
+          "via": "VO - ORAL"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite comunitária — Ceftriaxona 1g 12/12h (2g/dia fracionados, como no SoulMV) — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "1g",
+          "frequência": "12 EM 12 HORAS - 12/12H (20/08H)",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite comunitária — Ceftriaxona 1g 24/24h (metade da dose diária) — PARCIALMENTE CONFORME",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "1g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Cistite complicada — Gentamicina com dose por peso não conferida — CONFORME",
+    "esperado": "CONFORME",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO BAIXO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "M",
+      "antibióticos": {
+        "GENTAMICINA": {
+          "dose_em_g": "5mg/kg",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Tratamento guiado por urocultura (não empírico) — fora da diretriz — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": false,
+      "Sepse": false,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Origem infecção de sítio cirúrgico — fora da diretriz — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": false,
+      "Origem da infecção": "INFECÇÃO DE SÍTIO CIRÚRGICO",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Pielonefrite sem informação de sepse — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "Topografia": "GENITO URINÁRIO ALTO",
+      "Empírico": true,
+      "Sepse": null,
+      "Origem da infecção": "COMUNITÁRIA",
+      "Sonda vesical de demora": false,
+      "Antibiótico prévio": false,
+      "Internação nos últimos 90 dias": false,
+      "Hemodiálise": false,
+      "Sexo": "F",
+      "antibióticos": {
+        "CEFTRIAXONA": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": null,
+          "via": "EV - ENDOVENOSA"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,564 @@
+[
+  {
+    "nome": "Valva nativa — CONFORME — Esquema 1a: Vancomicina + Ceftriaxona",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "NATIVA",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Ceftriaxona": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Valva nativa — CONFORME — Esquema 1b (alérgico beta-lactâmico): Vancomicina + Gentamicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "NATIVA",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Gentamicina": {
+          "dose_em_g": "1mg/kg",
+          "frequência": "8 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Valva nativa — CONFORME — Esquema 2: Oxacilina + Ampicilina + Gentamicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "NATIVA",
+      "antibióticos": {
+        "Oxacilina": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "6 semanas"
+        },
+        "Ampicilina": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "6 semanas"
+        },
+        "Gentamicina": {
+          "dose_em_g": "1mg/kg",
+          "frequência": "8 horas",
+          "duração": "14 dias"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Valva nativa (grafia curta 'ENDOCARDITE') — CONFORME — Vancomicina + Ceftriaxona",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE",
+      "tipo_valva": "NATIVA",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Ceftriaxona": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Valva nativa — PARCIALMENTE CONFORME — Vancomicina isolada (sem segundo agente)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "NATIVA",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Valva nativa — PARCIALMENTE CONFORME — Meropenem + Vancomicina (esquema de prótese, não de nativa)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "NATIVA",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Meropenem": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Valva nativa — PARCIALMENTE CONFORME — Ceftriaxona isolada (sem Vancomicina)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "NATIVA",
+      "antibióticos": {
+        "Ceftriaxona": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": "7 dias"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Valva nativa — PARCIALMENTE CONFORME — Oxacilina + Ampicilina sem Gentamicina",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "NATIVA",
+      "antibióticos": {
+        "Oxacilina": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "6 semanas"
+        },
+        "Ampicilina": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese < 12 meses — CONFORME — Vancomicina + Gentamicina (esquema prático s/ Rifampicina)",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": "<12",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Gentamicina": {
+          "dose_em_g": "1mg/kg",
+          "frequência": "8 horas",
+          "duração": "14 dias"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese < 12 meses — CONFORME — Vancomicina + Meropenem",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": "<12",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Meropenem": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese < 12 meses — PARCIALMENTE CONFORME — Vancomicina + Ceftriaxona (esquema de nativa/>=12)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": "<12",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Ceftriaxona": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese < 12 meses — PARCIALMENTE CONFORME — Oxacilina + Ampicilina + Gentamicina (esquema de nativa)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": "<12",
+      "antibióticos": {
+        "Oxacilina": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "6 semanas"
+        },
+        "Ampicilina": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "6 semanas"
+        },
+        "Gentamicina": {
+          "dose_em_g": "1mg/kg",
+          "frequência": "8 horas",
+          "duração": "14 dias"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese < 12 meses — PARCIALMENTE CONFORME — Vancomicina isolada",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": "<12",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese ≥ 12 meses — CONFORME — Vancomicina + Ceftriaxona",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": ">=12",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Ceftriaxona": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese ≥ 12 meses — CONFORME — Vancomicina + Gentamicina (alérgico beta-lactâmico)",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": ">=12",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Gentamicina": {
+          "dose_em_g": "1mg/kg",
+          "frequência": "8 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese ≥ 12 meses — CONFORME — Oxacilina + Ampicilina + Gentamicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": ">=12",
+      "antibióticos": {
+        "Oxacilina": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "6 semanas"
+        },
+        "Ampicilina": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "6 semanas"
+        },
+        "Gentamicina": {
+          "dose_em_g": "1mg/kg",
+          "frequência": "8 horas",
+          "duração": "14 dias"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese ≥ 12 meses — PARCIALMENTE CONFORME — Vancomicina + Meropenem (só válido para < 12 meses)",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": ">=12",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Meropenem": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese ≥ 12 meses — PARCIALMENTE CONFORME — Ceftriaxona isolada",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": ">=12",
+      "antibióticos": {
+        "Ceftriaxona": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": "7 dias"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese (tempo desconhecido) — CONFORME — Vancomicina + Ceftriaxona",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": "DESCONHECIDO",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Ceftriaxona": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese (tempo desconhecido) — CONFORME — Vancomicina + Meropenem",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": "DESCONHECIDO",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Meropenem": {
+          "dose_em_g": "2g",
+          "frequência": "8 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese (tempo desconhecido) — CONFORME — Oxacilina + Ampicilina + Gentamicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": "DESCONHECIDO",
+      "antibióticos": {
+        "Oxacilina": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "6 semanas"
+        },
+        "Ampicilina": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "6 semanas"
+        },
+        "Gentamicina": {
+          "dose_em_g": "1mg/kg",
+          "frequência": "8 horas",
+          "duração": "14 dias"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese (tempo desconhecido) — PARCIALMENTE CONFORME — Ceftriaxona isolada",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "meses_desde_cirurgia_valvar": "DESCONHECIDO",
+      "antibióticos": {
+        "Ceftriaxona": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": "7 dias"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Valva não informada — CONFORME — Vancomicina + Ceftriaxona (esquema de nativa)",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE",
+      "tipo_valva": "NÃO INFORMADA",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Ceftriaxona": {
+          "dose_em_g": "2g",
+          "frequência": "24 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Valva não informada — CONFORME — Oxacilina + Ampicilina + Gentamicina",
+    "esperado": "CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE",
+      "tipo_valva": "NÃO INFORMADA",
+      "antibióticos": {
+        "Oxacilina": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "6 semanas"
+        },
+        "Ampicilina": {
+          "dose_em_g": "2g",
+          "frequência": "4 horas",
+          "duração": "6 semanas"
+        },
+        "Gentamicina": {
+          "dose_em_g": "1mg/kg",
+          "frequência": "8 horas",
+          "duração": "14 dias"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Valva não informada — PARCIALMENTE CONFORME — Vancomicina isolada",
+    "esperado": "PARCIALMENTE CONFORME",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE",
+      "tipo_valva": "NÃO INFORMADA",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Prótese sem informação de tempo — SEM REGRA (campo meses ausente)",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "Diagnóstico resposta": "ENDOCARDITE INFECCIOSA",
+      "tipo_valva": "PRÓTESE",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        },
+        "Gentamicina": {
+          "dose_em_g": "1mg/kg",
+          "frequência": "8 horas",
+          "duração": "14 dias"
+        }
+      }
+    }
+  },
+  {
+    "nome": "Diagnóstico não mapeado — SEM REGRA",
+    "esperado": "SEM REGRA",
+    "dados": {
+      "Diagnóstico resposta": "MIOCARDITE",
+      "tipo_valva": "NATIVA",
+      "antibióticos": {
+        "Vancomicina": {
+          "dose_ataque": "30mg/kg",
+          "dose_em_g": "15mg/kg",
+          "frequência": "12 horas",
+          "duração": "6 semanas"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,161 @@
+{
+  "nome": "Gram-positivos — terapia guiada por cultura",
+  "fonte": "GRAM POSITIVO 08.10.23 (S. aureus, estafilococo coagulase-negativo, Enterococcus)",
+  "regras": "regras.json",
+  "casos": "casos.json",
+  "documento": "docs/diretrizes_completas/GRAM POSITIVO 08.10.23 Finalizado -OFICIAL .docx",
+  "dataset": {
+    "campos": {
+      "texto": {
+        "Topografia resposta": "Topografia resposta",
+        "Tipo de infecção resposta": "Tipo de infecção resposta",
+        "Diagnóstico resposta": "Diagnóstico resposta"
+      },
+      "booleano": {
+        "Empírico": "Empírico"
+      },
+      "numero": {
+        "IDADE": "IDADE"
+      }
+    },
+    "derivados": [
+      {
+        "campo": "Agente Gram-positivo",
+        "descricao": "Agente e perfil de sensibilidade a partir do texto livre de cultura. Laudos listam o antibiograma depois de 'GERME:'; o trecho precisa alcançar a vancomicina, que vem depois da ampicilina.",
+        "tipo": "agente_em_cultura",
+        "fontes": [
+          "Especificar cultura e microorganismo",
+          "Especificar cultura resposta"
+        ],
+        "familias": {
+          "AUREUS": {
+            "regex": "AUREU|\\bMRSA\\b|\\bMSSA\\b|STAAUR",
+            "perfis": [
+              {
+                "regex": "\\bMRSA\\b|OXA\\w*\\s*-?\\s*(R\\b|RESIST)|\\bR\\s+(A\\s+)?OXA|RES?I?S?TEN\\s?TE\\s+(A\\s+)?OXA|METICILINA\\s*-?\\s*RESIST",
+                "valor": "S. AUREUS MRSA"
+              },
+              {
+                "regex": "\\bMSSA\\b|OXA\\w*\\s*-?\\s*(S\\b|SENS)|\\bS\\s+(A\\s+)?OXA|SENS\\w*\\s+(A\\s+)?OXA",
+                "valor": "S. AUREUS MSSA"
+              }
+            ],
+            "padrao": "S. AUREUS (PERFIL NÃO INFORMADO)"
+          },
+          "ENTEROCOCCUS": {
+            "regex": "ENTEROC|\\bF(AE|EA|E)C?A?LI|FAECIUM|FECIUM|\\bVRE\\b",
+            "perfis": [
+              {
+                "regex": "\\bVRE\\b|VANCO\\w*\\s*-?\\s*(R\\b|RESIST)|\\bR\\s+(A\\s+)?VANCO|RES?I?S?TEN\\s?TE\\s+(A\\s+)?VANCO",
+                "valor": "ENTEROCOCCUS VRE"
+              },
+              {
+                "regex": "AMPI\\w*\\s*-?\\s*(R\\b|RESIST)|\\bR\\s+(A\\s+)?AMPI|RES?I?S?TEN\\s?TE\\s+(A\\s+)?AMPI",
+                "valor": "ENTEROCOCCUS RESISTENTE À AMPICILINA"
+              },
+              {
+                "regex": "\\bS\\s+(A\\s+)?AMPI|SENS\\w*\\s*:?\\s*(A\\s+)?AMPI|AMPI\\w*\\s*-?\\s*(S\\b|SENS)|\\bMS\\b|MULTI\\s*-?\\s*S\\b|MULTI\\s*-?\\s*SENS|MULTISS?ENS",
+                "valor": "ENTEROCOCCUS SENSÍVEL À AMPICILINA"
+              }
+            ],
+            "padrao": "ENTEROCOCCUS (PERFIL NÃO INFORMADO)"
+          },
+          "SCN": {
+            "regex": "COAGULASE\\s*-?\\s*NEG|\\bSCN\\b|EPIDERM|HA?EMOLYTICUS|HOMINIS|CAPITIS|CAPTIS|WARNERI|COHNII|LUGDUNENSIS",
+            "padrao": "ESTAFILOCOCO COAGULASE NEGATIVO"
+          }
+        },
+        "outros_microrganismos": "COLI\\b|KLEB|PSEUD|ACINET|PROTEUS|SERRAT|ENTEROBAC|CITROB|MORGAN|PROVID|CANDID|STREPTO|ESTREPTO|STENOT|MALTOPH|CLOAC|AEROGEN|AEROMONAS|PYOGENES|AGALACT|ANGINOS|CORYNE|HAEMOPHIL",
+        "separador": "[;|]|//|GERME:|MATERIAL:",
+        "tamanho_max_trecho": 400,
+        "polimicrobiano": "POLIMICROBIANO GRAM-POSITIVO"
+      },
+      {
+        "campo": "Sítio da infecção (Gram-positivo)",
+        "descricao": "Endocardite pelo diagnóstico; demais sítios pela topografia.",
+        "tipo": "classificacao",
+        "regras": [
+          {
+            "fonte": "Diagnóstico resposta",
+            "regex": "ENDOCARD|\\bEI\\b",
+            "valor": "ENDOCARDITE"
+          },
+          {
+            "fonte": "Topografia resposta",
+            "igual": "SISTEMA NERVOSO CENTRAL",
+            "valor": "SISTEMA NERVOSO CENTRAL"
+          },
+          {
+            "fonte": "Topografia resposta",
+            "igual": "CORRENTE SANGUÍNEA (NÃO ENDOCARDITE)",
+            "valor": "BACTEREMIA"
+          },
+          {
+            "fonte": "Topografia resposta",
+            "igual": "RESPIRATÓRIO INFERIOR",
+            "valor": "PNEUMONIA"
+          },
+          {
+            "fonte": "Topografia resposta",
+            "igual": "PELE E PARTES MOLES",
+            "valor": "PELE E PARTES MOLES"
+          },
+          {
+            "fonte": "Topografia resposta",
+            "igual": "OSTEOARTICULAR",
+            "valor": "OSTEOARTICULAR"
+          },
+          {
+            "fonte": "Topografia resposta",
+            "igual": "GENITO URINÁRIO ALTO",
+            "valor": "ITU"
+          },
+          {
+            "fonte": "Topografia resposta",
+            "igual": "GENITO URINÁRIO BAIXO",
+            "valor": "ITU"
+          },
+          {
+            "fonte": "Topografia resposta",
+            "igual": "ABDOME / PERITÔNEO",
+            "valor": "INTRA-ABDOMINAL"
+          }
+        ]
+      },
+      {
+        "campo": "Tipo de valva",
+        "tipo": "classificacao",
+        "fontes": [
+          "Diagnóstico resposta"
+        ],
+        "quando": {
+          "campo": "Sítio da infecção (Gram-positivo)",
+          "igual": "ENDOCARDITE"
+        },
+        "regras": [
+          {
+            "regex": "PROTES|PROTETIC|VALVA (BIOLOGICA|METALICA|MECANICA)",
+            "valor": "PRÓTESE"
+          },
+          {
+            "regex": "NATIVA",
+            "valor": "NATIVA"
+          }
+        ],
+        "padrao": "NÃO INFORMADA"
+      }
+    ],
+    "normalizar_nomes_antibioticos": true,
+    "pertence": [
+      {
+        "campo": "Empírico",
+        "igual": false
+      },
+      {
+        "campo": "Agente Gram-positivo",
+        "preenchido": true
+      }
+    ],
+    "resumo": "Agente Gram-positivo"
+  }
+}

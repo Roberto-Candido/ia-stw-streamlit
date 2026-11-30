@@ -1,0 +1,675 @@
+{
+  "branching_field": "Topografia",
+  "values": {
+    "GENITO URINÁRIO BAIXO": {
+      "branching_field": "Empírico",
+      "values": {
+        "SIM": {
+          "branching_field": "Sepse",
+          "values": {
+            "true": {
+              "_secao_diretriz": "5.1 b — ITU baixa é definida SEM acometimento sistêmico",
+              "avaliacao_medica": "ITU classificada como baixa, mas com critérios de sepse: pelo manual, ITU baixa não tem acometimento sistêmico. Reclassificar (sepse de foco urinário: Meropenem 2g + Amicacina) ou discutir com o NUCIH."
+            },
+            "false": {
+              "branching_field": "Origem da infecção",
+              "values": {
+                "COMUNITÁRIA": {
+                  "branching_field": "Sonda vesical de demora",
+                  "values": {
+                    "true": {
+                      "_secao_diretriz": "5.3 — cistite complicada: hospitalar, homem (avaliar prostatite), sonda vesical ou fator de risco para MDR",
+                      "_duracao": "Ceftriaxona e Ceftazidima 7 dias; Gentamicina 5 a 7 dias",
+                      "_observacao": "Não iniciar fluoroquinolona empiricamente (alta resistência). Terapia venosa por 48h ou até ficar afebril, depois via oral pela urocultura. Gentamicina 5,1 a 7,1 mg/kg/dia. Dose por peso (mg/kg) não é conferida: a ficha não traz peso confiável.",
+                      "tratamento_proposto": {
+                        "any_one_of_required_medicines": [
+                          {
+                            "all_required_medicines": {
+                              "CEFTRIAXONA": {
+                                "dose_em_g": "2g",
+                                "frequência": "24 horas",
+                                "duração": null,
+                                "via": "EV - ENDOVENOSA"
+                              }
+                            }
+                          },
+                          {
+                            "all_required_medicines": {
+                              "CEFTRIAXONA": {
+                                "dose_em_g": "1g",
+                                "frequência": "12 horas",
+                                "duração": null,
+                                "via": "EV - ENDOVENOSA"
+                              }
+                            }
+                          },
+                          {
+                            "all_required_medicines": {
+                              "CEFTAZIDIMA": {
+                                "dose_em_g": "2g",
+                                "frequência": "8 horas",
+                                "duração": null,
+                                "via": "EV - ENDOVENOSA"
+                              }
+                            }
+                          },
+                          {
+                            "all_required_medicines": {
+                              "GENTAMICINA": {
+                                "dose_em_g": null,
+                                "frequência": "24 horas",
+                                "duração": null,
+                                "via": "EV - ENDOVENOSA"
+                              }
+                            }
+                          }
+                        ],
+                        "not_recommended_medicines": [
+                          "CIPROFLOXACINO",
+                          "LEVOFLOXACINO",
+                          "NORFLOXACINO",
+                          "MOXIFLOXACINO",
+                          "OFLOXACINO"
+                        ]
+                      }
+                    },
+                    "false": {
+                      "branching_field": "Antibiótico prévio",
+                      "values": {
+                        "true": {
+                          "_secao_diretriz": "5.3 — cistite complicada: hospitalar, homem (avaliar prostatite), sonda vesical ou fator de risco para MDR",
+                          "_duracao": "Ceftriaxona e Ceftazidima 7 dias; Gentamicina 5 a 7 dias",
+                          "_observacao": "Não iniciar fluoroquinolona empiricamente (alta resistência). Terapia venosa por 48h ou até ficar afebril, depois via oral pela urocultura. Gentamicina 5,1 a 7,1 mg/kg/dia. Dose por peso (mg/kg) não é conferida: a ficha não traz peso confiável.",
+                          "tratamento_proposto": {
+                            "any_one_of_required_medicines": [
+                              {
+                                "all_required_medicines": {
+                                  "CEFTRIAXONA": {
+                                    "dose_em_g": "2g",
+                                    "frequência": "24 horas",
+                                    "duração": null,
+                                    "via": "EV - ENDOVENOSA"
+                                  }
+                                }
+                              },
+                              {
+                                "all_required_medicines": {
+                                  "CEFTRIAXONA": {
+                                    "dose_em_g": "1g",
+                                    "frequência": "12 horas",
+                                    "duração": null,
+                                    "via": "EV - ENDOVENOSA"
+                                  }
+                                }
+                              },
+                              {
+                                "all_required_medicines": {
+                                  "CEFTAZIDIMA": {
+                                    "dose_em_g": "2g",
+                                    "frequência": "8 horas",
+                                    "duração": null,
+                                    "via": "EV - ENDOVENOSA"
+                                  }
+                                }
+                              },
+                              {
+                                "all_required_medicines": {
+                                  "GENTAMICINA": {
+                                    "dose_em_g": null,
+                                    "frequência": "24 horas",
+                                    "duração": null,
+                                    "via": "EV - ENDOVENOSA"
+                                  }
+                                }
+                              }
+                            ],
+                            "not_recommended_medicines": [
+                              "CIPROFLOXACINO",
+                              "LEVOFLOXACINO",
+                              "NORFLOXACINO",
+                              "MOXIFLOXACINO",
+                              "OFLOXACINO"
+                            ]
+                          }
+                        },
+                        "false": {
+                          "branching_field": "Internação nos últimos 90 dias",
+                          "values": {
+                            "true": {
+                              "_secao_diretriz": "5.3 — cistite complicada: hospitalar, homem (avaliar prostatite), sonda vesical ou fator de risco para MDR",
+                              "_duracao": "Ceftriaxona e Ceftazidima 7 dias; Gentamicina 5 a 7 dias",
+                              "_observacao": "Não iniciar fluoroquinolona empiricamente (alta resistência). Terapia venosa por 48h ou até ficar afebril, depois via oral pela urocultura. Gentamicina 5,1 a 7,1 mg/kg/dia. Dose por peso (mg/kg) não é conferida: a ficha não traz peso confiável.",
+                              "tratamento_proposto": {
+                                "any_one_of_required_medicines": [
+                                  {
+                                    "all_required_medicines": {
+                                      "CEFTRIAXONA": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "24 horas",
+                                        "duração": null,
+                                        "via": "EV - ENDOVENOSA"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "all_required_medicines": {
+                                      "CEFTRIAXONA": {
+                                        "dose_em_g": "1g",
+                                        "frequência": "12 horas",
+                                        "duração": null,
+                                        "via": "EV - ENDOVENOSA"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "all_required_medicines": {
+                                      "CEFTAZIDIMA": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "8 horas",
+                                        "duração": null,
+                                        "via": "EV - ENDOVENOSA"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "all_required_medicines": {
+                                      "GENTAMICINA": {
+                                        "dose_em_g": null,
+                                        "frequência": "24 horas",
+                                        "duração": null,
+                                        "via": "EV - ENDOVENOSA"
+                                      }
+                                    }
+                                  }
+                                ],
+                                "not_recommended_medicines": [
+                                  "CIPROFLOXACINO",
+                                  "LEVOFLOXACINO",
+                                  "NORFLOXACINO",
+                                  "MOXIFLOXACINO",
+                                  "OFLOXACINO"
+                                ]
+                              }
+                            },
+                            "false": {
+                              "branching_field": "Hemodiálise",
+                              "values": {
+                                "true": {
+                                  "_secao_diretriz": "5.3 — cistite complicada: hospitalar, homem (avaliar prostatite), sonda vesical ou fator de risco para MDR",
+                                  "_duracao": "Ceftriaxona e Ceftazidima 7 dias; Gentamicina 5 a 7 dias",
+                                  "_observacao": "Não iniciar fluoroquinolona empiricamente (alta resistência). Terapia venosa por 48h ou até ficar afebril, depois via oral pela urocultura. Gentamicina 5,1 a 7,1 mg/kg/dia. Dose por peso (mg/kg) não é conferida: a ficha não traz peso confiável.",
+                                  "tratamento_proposto": {
+                                    "any_one_of_required_medicines": [
+                                      {
+                                        "all_required_medicines": {
+                                          "CEFTRIAXONA": {
+                                            "dose_em_g": "2g",
+                                            "frequência": "24 horas",
+                                            "duração": null,
+                                            "via": "EV - ENDOVENOSA"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "all_required_medicines": {
+                                          "CEFTRIAXONA": {
+                                            "dose_em_g": "1g",
+                                            "frequência": "12 horas",
+                                            "duração": null,
+                                            "via": "EV - ENDOVENOSA"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "all_required_medicines": {
+                                          "CEFTAZIDIMA": {
+                                            "dose_em_g": "2g",
+                                            "frequência": "8 horas",
+                                            "duração": null,
+                                            "via": "EV - ENDOVENOSA"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "all_required_medicines": {
+                                          "GENTAMICINA": {
+                                            "dose_em_g": null,
+                                            "frequência": "24 horas",
+                                            "duração": null,
+                                            "via": "EV - ENDOVENOSA"
+                                          }
+                                        }
+                                      }
+                                    ],
+                                    "not_recommended_medicines": [
+                                      "CIPROFLOXACINO",
+                                      "LEVOFLOXACINO",
+                                      "NORFLOXACINO",
+                                      "MOXIFLOXACINO",
+                                      "OFLOXACINO"
+                                    ]
+                                  }
+                                },
+                                "false": {
+                                  "branching_field": "Sexo",
+                                  "values": {
+                                    "F": {
+                                      "_secao_diretriz": "5.3 — cistite não complicada: paciente comunitário, mulher, sem fator de risco para ITU complicada",
+                                      "_duracao": "Nitrofurantoína 3 a 5 dias; Fosfomicina dose única",
+                                      "tratamento_proposto": {
+                                        "any_one_of_required_medicines": [
+                                          {
+                                            "all_required_medicines": {
+                                              "NITROFURANTOÍNA": {
+                                                "dose_em_g": "0.1g",
+                                                "frequência": "6 horas",
+                                                "duração": null,
+                                                "via": "VO - ORAL"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "all_required_medicines": {
+                                              "FOSFOMICINA": {
+                                                "dose_em_g": "3g",
+                                                "frequência": "dose única",
+                                                "duração": null,
+                                                "via": "VO - ORAL"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "M": {
+                                      "_secao_diretriz": "5.3 — cistite complicada: hospitalar, homem (avaliar prostatite), sonda vesical ou fator de risco para MDR",
+                                      "_duracao": "Ceftriaxona e Ceftazidima 7 dias; Gentamicina 5 a 7 dias",
+                                      "_observacao": "Não iniciar fluoroquinolona empiricamente (alta resistência). Terapia venosa por 48h ou até ficar afebril, depois via oral pela urocultura. Gentamicina 5,1 a 7,1 mg/kg/dia. Dose por peso (mg/kg) não é conferida: a ficha não traz peso confiável.",
+                                      "tratamento_proposto": {
+                                        "any_one_of_required_medicines": [
+                                          {
+                                            "all_required_medicines": {
+                                              "CEFTRIAXONA": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "24 horas",
+                                                "duração": null,
+                                                "via": "EV - ENDOVENOSA"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "all_required_medicines": {
+                                              "CEFTRIAXONA": {
+                                                "dose_em_g": "1g",
+                                                "frequência": "12 horas",
+                                                "duração": null,
+                                                "via": "EV - ENDOVENOSA"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "all_required_medicines": {
+                                              "CEFTAZIDIMA": {
+                                                "dose_em_g": "2g",
+                                                "frequência": "8 horas",
+                                                "duração": null,
+                                                "via": "EV - ENDOVENOSA"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "all_required_medicines": {
+                                              "GENTAMICINA": {
+                                                "dose_em_g": null,
+                                                "frequência": "24 horas",
+                                                "duração": null,
+                                                "via": "EV - ENDOVENOSA"
+                                              }
+                                            }
+                                          }
+                                        ],
+                                        "not_recommended_medicines": [
+                                          "CIPROFLOXACINO",
+                                          "LEVOFLOXACINO",
+                                          "NORFLOXACINO",
+                                          "MOXIFLOXACINO",
+                                          "OFLOXACINO"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "HOSPITALAR": {
+                  "_secao_diretriz": "5.3 — cistite complicada: hospitalar, homem (avaliar prostatite), sonda vesical ou fator de risco para MDR",
+                  "_duracao": "Ceftriaxona e Ceftazidima 7 dias; Gentamicina 5 a 7 dias",
+                  "_observacao": "Não iniciar fluoroquinolona empiricamente (alta resistência). Terapia venosa por 48h ou até ficar afebril, depois via oral pela urocultura. Gentamicina 5,1 a 7,1 mg/kg/dia. Dose por peso (mg/kg) não é conferida: a ficha não traz peso confiável.",
+                  "tratamento_proposto": {
+                    "any_one_of_required_medicines": [
+                      {
+                        "all_required_medicines": {
+                          "CEFTRIAXONA": {
+                            "dose_em_g": "2g",
+                            "frequência": "24 horas",
+                            "duração": null,
+                            "via": "EV - ENDOVENOSA"
+                          }
+                        }
+                      },
+                      {
+                        "all_required_medicines": {
+                          "CEFTRIAXONA": {
+                            "dose_em_g": "1g",
+                            "frequência": "12 horas",
+                            "duração": null,
+                            "via": "EV - ENDOVENOSA"
+                          }
+                        }
+                      },
+                      {
+                        "all_required_medicines": {
+                          "CEFTAZIDIMA": {
+                            "dose_em_g": "2g",
+                            "frequência": "8 horas",
+                            "duração": null,
+                            "via": "EV - ENDOVENOSA"
+                          }
+                        }
+                      },
+                      {
+                        "all_required_medicines": {
+                          "GENTAMICINA": {
+                            "dose_em_g": null,
+                            "frequência": "24 horas",
+                            "duração": null,
+                            "via": "EV - ENDOVENOSA"
+                          }
+                        }
+                      }
+                    ],
+                    "not_recommended_medicines": [
+                      "CIPROFLOXACINO",
+                      "LEVOFLOXACINO",
+                      "NORFLOXACINO",
+                      "MOXIFLOXACINO",
+                      "OFLOXACINO"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "GENITO URINÁRIO ALTO": {
+      "branching_field": "Empírico",
+      "values": {
+        "SIM": {
+          "branching_field": "Sepse",
+          "values": {
+            "true": {
+              "_secao_diretriz": "5.3 — pielonefrite com sepse/choque séptico (qualquer origem)",
+              "_duracao": "7 a 10 dias",
+              "_observacao": "Meropenem em infusão prolongada; manter 2g 8/8h só enquanto houver instabilidade hemodinâmica. Amicacina 15-20 mg/kg/dia. Colher hemoculturas e urocultura; descalonar pela urocultura em até 72h. Dose por peso (mg/kg) não é conferida: a ficha não traz peso confiável.",
+              "tratamento_proposto": {
+                "all_required_medicines": {
+                  "MEROPENEM": {
+                    "dose_em_g": "2g",
+                    "frequência": "8 horas",
+                    "duração": null,
+                    "via": "EV - ENDOVENOSA"
+                  },
+                  "AMICACINA": {
+                    "dose_em_g": null,
+                    "frequência": "24 horas",
+                    "duração": null,
+                    "via": "EV - ENDOVENOSA"
+                  }
+                }
+              }
+            },
+            "false": {
+              "branching_field": "Origem da infecção",
+              "values": {
+                "COMUNITÁRIA": {
+                  "branching_field": "Sonda vesical de demora",
+                  "values": {
+                    "true": {
+                      "_secao_diretriz": "5.3 — pielonefrite sem disfunção orgânica, comunitário com fator de risco para MDR/ITU complicada",
+                      "_observacao": "Leitura do ia-stw: o manual escolhe o esquema pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR. Os dois esquemas são aceitos como conformes.",
+                      "_duracao": "Ceftriaxona 7 a 10 dias",
+                      "tratamento_proposto": {
+                        "any_one_of_required_medicines": [
+                          {
+                            "all_required_medicines": {
+                              "CEFTRIAXONA": {
+                                "dose_em_g": "2g",
+                                "frequência": "24 horas",
+                                "duração": null,
+                                "via": "EV - ENDOVENOSA"
+                              }
+                            }
+                          },
+                          {
+                            "all_required_medicines": {
+                              "CEFTRIAXONA": {
+                                "dose_em_g": "1g",
+                                "frequência": "12 horas",
+                                "duração": null,
+                                "via": "EV - ENDOVENOSA"
+                              }
+                            }
+                          },
+                          {
+                            "all_required_medicines": {
+                              "MEROPENEM": {
+                                "dose_em_g": "1 a 2g",
+                                "frequência": "8 horas",
+                                "duração": null,
+                                "via": "EV - ENDOVENOSA"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "false": {
+                      "branching_field": "Antibiótico prévio",
+                      "values": {
+                        "true": {
+                          "_secao_diretriz": "5.3 — pielonefrite sem disfunção orgânica, comunitário com fator de risco para MDR/ITU complicada",
+                          "_observacao": "Leitura do ia-stw: o manual escolhe o esquema pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR. Os dois esquemas são aceitos como conformes.",
+                          "_duracao": "Ceftriaxona 7 a 10 dias",
+                          "tratamento_proposto": {
+                            "any_one_of_required_medicines": [
+                              {
+                                "all_required_medicines": {
+                                  "CEFTRIAXONA": {
+                                    "dose_em_g": "2g",
+                                    "frequência": "24 horas",
+                                    "duração": null,
+                                    "via": "EV - ENDOVENOSA"
+                                  }
+                                }
+                              },
+                              {
+                                "all_required_medicines": {
+                                  "CEFTRIAXONA": {
+                                    "dose_em_g": "1g",
+                                    "frequência": "12 horas",
+                                    "duração": null,
+                                    "via": "EV - ENDOVENOSA"
+                                  }
+                                }
+                              },
+                              {
+                                "all_required_medicines": {
+                                  "MEROPENEM": {
+                                    "dose_em_g": "1 a 2g",
+                                    "frequência": "8 horas",
+                                    "duração": null,
+                                    "via": "EV - ENDOVENOSA"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "false": {
+                          "branching_field": "Internação nos últimos 90 dias",
+                          "values": {
+                            "true": {
+                              "_secao_diretriz": "5.3 — pielonefrite sem disfunção orgânica, comunitário com fator de risco para MDR/ITU complicada",
+                              "_observacao": "Leitura do ia-stw: o manual escolhe o esquema pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR. Os dois esquemas são aceitos como conformes.",
+                              "_duracao": "Ceftriaxona 7 a 10 dias",
+                              "tratamento_proposto": {
+                                "any_one_of_required_medicines": [
+                                  {
+                                    "all_required_medicines": {
+                                      "CEFTRIAXONA": {
+                                        "dose_em_g": "2g",
+                                        "frequência": "24 horas",
+                                        "duração": null,
+                                        "via": "EV - ENDOVENOSA"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "all_required_medicines": {
+                                      "CEFTRIAXONA": {
+                                        "dose_em_g": "1g",
+                                        "frequência": "12 horas",
+                                        "duração": null,
+                                        "via": "EV - ENDOVENOSA"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "all_required_medicines": {
+                                      "MEROPENEM": {
+                                        "dose_em_g": "1 a 2g",
+                                        "frequência": "8 horas",
+                                        "duração": null,
+                                        "via": "EV - ENDOVENOSA"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "false": {
+                              "branching_field": "Hemodiálise",
+                              "values": {
+                                "true": {
+                                  "_secao_diretriz": "5.3 — pielonefrite sem disfunção orgânica, comunitário com fator de risco para MDR/ITU complicada",
+                                  "_observacao": "Leitura do ia-stw: o manual escolhe o esquema pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR. Os dois esquemas são aceitos como conformes.",
+                                  "_duracao": "Ceftriaxona 7 a 10 dias",
+                                  "tratamento_proposto": {
+                                    "any_one_of_required_medicines": [
+                                      {
+                                        "all_required_medicines": {
+                                          "CEFTRIAXONA": {
+                                            "dose_em_g": "2g",
+                                            "frequência": "24 horas",
+                                            "duração": null,
+                                            "via": "EV - ENDOVENOSA"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "all_required_medicines": {
+                                          "CEFTRIAXONA": {
+                                            "dose_em_g": "1g",
+                                            "frequência": "12 horas",
+                                            "duração": null,
+                                            "via": "EV - ENDOVENOSA"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "all_required_medicines": {
+                                          "MEROPENEM": {
+                                            "dose_em_g": "1 a 2g",
+                                            "frequência": "8 horas",
+                                            "duração": null,
+                                            "via": "EV - ENDOVENOSA"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "false": {
+                                  "_secao_diretriz": "5.3 — pielonefrite sem disfunção orgânica, paciente comunitário",
+                                  "_duracao": "7 a 10 dias",
+                                  "tratamento_proposto": {
+                                    "any_one_of_required_medicines": [
+                                      {
+                                        "all_required_medicines": {
+                                          "CEFTRIAXONA": {
+                                            "dose_em_g": "2g",
+                                            "frequência": "24 horas",
+                                            "duração": null,
+                                            "via": "EV - ENDOVENOSA"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "all_required_medicines": {
+                                          "CEFTRIAXONA": {
+                                            "dose_em_g": "1g",
+                                            "frequência": "12 horas",
+                                            "duração": null,
+                                            "via": "EV - ENDOVENOSA"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "HOSPITALAR": {
+                  "_secao_diretriz": "5.3 — pielonefrite sem disfunção orgânica, relacionada à assistência (hospitalar)",
+                  "_observacao": "Meropenem 2g 8/8h + Amicacina também é aceito para internados/provenientes de unidade crítica que já usaram múltiplos esquemas (discutir com o NUCIH na visita seguinte). Amicacina 15-20 mg/kg/dia. Dose por peso (mg/kg) não é conferida: a ficha não traz peso confiável.",
+                  "tratamento_proposto": {
+                    "all_required_medicines": {
+                      "MEROPENEM": {
+                        "dose_em_g": "1 a 2g",
+                        "frequência": "8 horas",
+                        "duração": null,
+                        "via": "EV - ENDOVENOSA"
+                      }
+                    },
+                    "optional_medicines": {
+                      "AMICACINA": {
+                        "dose_em_g": null,
+                        "frequência": "24 horas",
+                        "duração": null,
+                        "via": "EV - ENDOVENOSA"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
