@@ -151,19 +151,27 @@ def metricas(df):
     resumo = dominio.resumo_convergencia(df)
     total, base = resumo["total"], resumo["comparaveis"]
     colunas = st.columns(5)
-    colunas[0].metric(":material/assignment: Casos", total)
-    colunas[1].metric(":material/balance: Avaliados pelos dois", percentual(base, total),
-                      help="Casos com veredito do motor e do auditor; só eles entram na convergência.")
-    colunas[2].metric(":material/check_circle: Convergentes", percentual(resumo["convergentes"], base))
-    colunas[3].metric(":material/cancel: Divergentes", percentual(resumo["divergentes"], base))
-    colunas[4].metric(":material/coronavirus: Com sepse", percentual(resumo["sepse"], total))
+    with colunas[0]:
+        estilo.kpi("Casos", total, "assignment", "total de casos")
+    with colunas[1]:
+        estilo.kpi("Avaliados pelos dois", percentual(base, total), "balance", "do total",
+                   ajuda="Casos com veredito do motor e do auditor; só eles entram na convergência.")
+    with colunas[2]:
+        estilo.kpi("Convergentes", percentual(resumo["convergentes"], base), "check_circle", "dos avaliados")
+    with colunas[3]:
+        estilo.kpi("Divergentes", percentual(resumo["divergentes"], base), "cancel", "dos avaliados")
+    with colunas[4]:
+        estilo.kpi("Com sepse", percentual(resumo["sepse"], total), "coronavirus", "do total")
 
-    estilo.secao("Convergência entre motor e auditor", "fact_check", "Percentual por classificação")
+    estilo.secao("Convergência entre motor e auditor", "fact_check", "Casos convergentes por classificação")
     colunas = st.columns(3)
-    for coluna, classe, (icone, chave) in zip(colunas, CLASSES, (("verified", "conforme"), ("error", "parcial"),
-                                                                ("dangerous", "nao-conforme"))):
-        with coluna.container(key=f"kpi-{chave}"):
-            st.metric(f":material/{icone}: {classe}", percentual(resumo["por_classe"][classe], base))
+    for coluna, classe, (icone, cor, cor_texto) in zip(colunas, CLASSES, (
+            ("verified", estilo.CONFORME, estilo.CONFORME_TEXTO),
+            ("error", estilo.PARCIAL, estilo.PARCIAL_TEXTO),
+            ("dangerous", estilo.NAO_CONFORME, estilo.NAO_CONFORME_TEXTO))):
+        with coluna:
+            estilo.kpi(classe, percentual(resumo["por_classe"][classe], base), icone, "dos avaliados",
+                       cor=cor, cor_texto=cor_texto, medidor=True)
     return resumo
 
 
@@ -186,21 +194,16 @@ def painel(df, varias_diretrizes):
         mostrar(graficos.conformidade_por_diretriz(df), "Sem vereditos do motor para comparar diretrizes.",
                 "diretrizes", icone="stacked_bar_chart")
 
-    estilo.secao("Parecer do motor e do auditor", "donut_large", "Distribuição dos vereditos")
-    esquerda, direita = st.columns(2)
-    with esquerda:
-        mostrar(graficos.distribuicao_vereditos(df, "_IA"), "Sem vereditos do motor.", "parecer-motor",
-                "Motor de regras", "smart_toy")
-    with direita:
-        mostrar(graficos.distribuicao_vereditos(df, "_AUDITOR"), "Sem pareceres do auditor.", "parecer-auditor",
-                "Auditor", "clinical_notes")
+    estilo.secao("Parecer do motor e do auditor", "compare", "Como cada um classificou os casos")
+    mostrar(graficos.parecer_motor_auditor(df), "Sem vereditos do motor nem pareceres do auditor.", "parecer",
+            icone="stacked_bar_chart")
 
     estilo.secao("Convergência e divergência", "compare_arrows")
     esquerda, direita = st.columns(2)
     with esquerda:
-        mostrar(graficos.convergencia_por_classe(resumo), "Nenhum caso convergente.", "convergencia", icone="check_circle")
+        mostrar(graficos.convergencia_por_classe(resumo), "Nenhum caso convergente.", "convergencia", icone="donut_small")
     with direita:
-        mostrar(graficos.motivos_divergencia(df), "Nenhuma divergência.", "divergencia", icone="cancel")
+        mostrar(graficos.motivos_divergencia(df), "Nenhuma divergência.", "divergencia", icone="sort")
 
     estilo.secao("Motivos de não conformidade", "report")
     esquerda, direita = st.columns(2)
@@ -223,7 +226,7 @@ def painel(df, varias_diretrizes):
 
 
 def registros(df):
-    cabecalho, todas, csv, excel = st.columns([3, 1, 1, 1], vertical_alignment="bottom")
+    cabecalho, todas, csv, excel = st.columns([2.4, 1.4, 1, 1], vertical_alignment="bottom")
     with cabecalho:
         estilo.secao(f"Registros ({len(df)})", "table_view")
     todas_as_colunas = todas.toggle("Todas as colunas")

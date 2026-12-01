@@ -43,9 +43,9 @@ OCULTAS = {"CRITERIO_CONFORMIDADE", "AVALIACAO_AUDITOR", "TEM_SEPSE", "_MOTIVO_A
 COL_VERSAO_EXIBIDA = "_VERSAO"
 
 ESTILO_VEREDITO = {
-    CONFORME: "background-color: #E6F4EE; color: #1E6E54; font-weight: 600",
-    PARCIAL: "background-color: #FDF3E1; color: #A86A12; font-weight: 600",
-    NAO_CONFORME: "background-color: #FBE9E8; color: #A8322E; font-weight: 600",
+    CONFORME: "background-color: #EDF3FC; color: #1C55AA; font-weight: 600",
+    PARCIAL: "background-color: #F3F7FD; color: #3F6FB5; font-weight: 600",
+    NAO_CONFORME: "background-color: #FDEEEE; color: #C2423F; font-weight: 600",
 }
 ESTILO_UNIDADE = {"UTI": "background-color: #E4E9F6; color: #293F91; font-weight: 600",
                   "ENFERMARIA": "background-color: #EAF1FB; color: #1C55AA",
@@ -81,7 +81,7 @@ def estilizar(tabela):
         if coluna in tabela:
             estilo = estilo.map(lambda v: ESTILO_VEREDITO.get(v, ""), subset=[coluna])
     if NOMES["_SEPSE"] in tabela:
-        estilo = estilo.map(lambda v: "background-color: #FBE9E8; color: #A8322E; font-weight: 600"
+        estilo = estilo.map(lambda v: "background-color: #FDEEEE; color: #C2423F; font-weight: 600"
                             if v == "SIM" else "", subset=[NOMES["_SEPSE"]])
     if NOMES["TIPO_UNIDADE_CATEGORIA"] in tabela:
         estilo = estilo.map(lambda v: ESTILO_UNIDADE.get(v, ""), subset=[NOMES["TIPO_UNIDADE_CATEGORIA"]])
