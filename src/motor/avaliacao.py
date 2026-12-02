@@ -49,7 +49,7 @@ MENSAGEM_CLASSIFICACAO = {
     PARCIALMENTE_CONFORME: "Tratamento parcialmente de acordo com a diretriz.",
     NAO_CONFORME: "Tratamento não está de acordo com a diretriz.",
     SEM_RECOMENDACAO: "Condições atendidas, mas a diretriz não define tratamento medicamentoso para este cenário.",
-    AVALIACAO_MEDICA: "Caso extremo: a conformidade deve ser avaliada pelo médico/NUCIH, não pelo motor.",
+    AVALIACAO_MEDICA: "Caso extremo: a conformidade deve ser avaliada pelo médico/NUCIH, não pelas Regras Automatizadas.",
 }
 
 

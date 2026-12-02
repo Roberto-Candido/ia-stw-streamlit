@@ -26,7 +26,7 @@ INFECTOLOGISTA = "AVALIAÇÃO PELO INFECTOLOGISTA"
 SEM_ANTIBIOTICO = "SEM ANTIBIÓTICO PRESCRITO"
 MENSAGENS = {
     INFECTOLOGISTA: "Neste cenário a diretriz encaminha o caso para avaliação pelo infectologista.",
-    SEM_ANTIBIOTICO: "O motor legado só avalia prescrições com ao menos um antibiótico.",
+    SEM_ANTIBIOTICO: "As Regras Automatizadas legado só avaliam prescrições com ao menos um antibiótico.",
 }
 
 # Na ordem em que são perguntadas (a mesma da v2: topografia, origem, sepse, fatores de risco).

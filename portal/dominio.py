@@ -45,7 +45,7 @@ COL_FICTICIO = "_FICTICIO"  # marcada por fontes.py nas linhas geradas por ficti
 COL_NOME_VERSAO = "_VERSAO"
 
 # VERSAO_MOTOR (migração infra/mysql/001) → nome exibido.
-NOMES_VERSAO = {VERSAO_LEGADO: "Motor legado (job veredict-engine)", VERSAO_MOTOR: "Motor ia-stw"}
+NOMES_VERSAO = {VERSAO_LEGADO: "Regras Automatizadas legado", VERSAO_MOTOR: "Regras Automatizadas"}
 VERSAO_DESCONHECIDA = "Versão não informada"
 
 CODIGOS = {"1": CONFORME, "2": PARCIAL, "3": NAO_CONFORME, "4": PARCIAL}
@@ -152,7 +152,7 @@ def nome_versao(versao):
     if versao is None or pd.isna(versao):
         return VERSAO_DESCONHECIDA
     numero = int(versao)
-    return f"v{numero} · {NOMES_VERSAO.get(numero, 'Motor de regras')}"
+    return f"v{numero} · {NOMES_VERSAO.get(numero, 'Regras Automatizadas')}"
 
 
 def versoes(df):
@@ -170,7 +170,7 @@ def resumo_por_versao(df):
     for versao, grupo in df.groupby(COL_VERSAO, sort=True):
         resumo = resumo_convergencia(grupo)
         avaliados = grupo[grupo["_IA"] != NAO_AVALIADO]
-        linha = {"Versão do motor": nome_versao(versao), "Casos": resumo["total"],
+        linha = {"Versão das Regras Automatizadas": nome_versao(versao), "Casos": resumo["total"],
                  "Diretrizes": ", ".join(sorted(grupo[COL_DIRETRIZ].dropna().astype(str).unique()))
                  if COL_DIRETRIZ in grupo else ""}
         for classe in CLASSES:

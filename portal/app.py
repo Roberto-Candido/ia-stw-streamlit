@@ -24,7 +24,7 @@ from src.motor.diretrizes import POR_CHAVE  # noqa: E402
 from src.publicacao.repositorio_mysql import ConfiguracaoBancoAusente  # noqa: E402
 
 load_dotenv(RAIZ / ".env")
-st.set_page_config(page_title="CCIH Auditoria · Clarity", page_icon=str(estilo.LOGO), layout="wide")
+st.set_page_config(page_title="CCIH Auditoria · SENTINELA", page_icon=str(estilo.LOGO), layout="wide")
 estilo.aplicar()
 
 TODAS = "Todas as diretrizes"
@@ -95,7 +95,7 @@ def barra_lateral(df):
 
     configuracao = fontes.configuracao()
     legado = f"ITU legado (v1): **{configuracao['itu']}** · " if configuracao["legado"] else ""
-    st.sidebar.caption(f"{legado}Diretrizes do ia-stw: **{configuracao['novas']}**")
+    st.sidebar.caption(f"{legado}Diretrizes das Regras Automatizadas: **{configuracao['novas']}**")
     return diretrizes if escolha == TODAS else [escolha]
 
 
@@ -120,7 +120,7 @@ def formulario_filtros(df):
             andares = [int(a) for a in opcoes(df, dominio.COL_ANDAR)]
             c2.multiselect(":material/apartment: Andar", andares, format_func=lambda a: f"{a}º andar", key="filtro_andares", placeholder="Selecione")
             c3.multiselect(":material/biotech: Topografia", opcoes(df, dominio.COL_TOPOGRAFIA), key="filtro_topografias", placeholder="Selecione")
-            c1.multiselect(":material/smart_toy: Avaliação do motor", [*CLASSES, NAO_AVALIADO], key="filtro_vereditos_ia", placeholder="Selecione")
+            c1.multiselect(":material/smart_toy: Avaliação das Regras Automatizadas", [*CLASSES, NAO_AVALIADO], key="filtro_vereditos_ia", placeholder="Selecione")
             c2.multiselect(":material/clinical_notes: Avaliação do auditor", [*CLASSES, NAO_AVALIADO], key="filtro_vereditos_auditor", placeholder="Selecione")
             c1.date_input(":material/calendar_month: Atendimento de", value=None, format="DD/MM/YYYY", key="filtro_data_inicio")
             c2.date_input(":material/event: Atendimento até", value=None, format="DD/MM/YYYY", key="filtro_data_fim")
@@ -155,7 +155,7 @@ def metricas(df):
         estilo.kpi("Casos", total, "assignment", "total de casos")
     with colunas[1]:
         estilo.kpi("Avaliados pelos dois", percentual(base, total), "balance", "do total",
-                   ajuda="Casos com veredito do motor e do auditor; só eles entram na convergência.")
+                   ajuda="Casos com veredito das Regras Automatizadas e do auditor; só eles entram na convergência.")
     with colunas[2]:
         estilo.kpi("Convergentes", percentual(resumo["convergentes"], base), "check_circle", "dos avaliados")
     with colunas[3]:
@@ -163,7 +163,7 @@ def metricas(df):
     with colunas[4]:
         estilo.kpi("Com sepse", percentual(resumo["sepse"], total), "coronavirus", "do total")
 
-    estilo.secao("Convergência entre motor e auditor", "fact_check", "Casos convergentes por classificação")
+    estilo.secao("Convergência entre Regras Automatizadas e auditor", "fact_check", "Casos convergentes por classificação")
     colunas = st.columns(3)
     for coluna, classe, (icone, cor, cor_texto) in zip(colunas, CLASSES, (
             ("verified", estilo.CONFORME, estilo.CONFORME_TEXTO),
@@ -177,10 +177,10 @@ def metricas(df):
 
 def versoes_do_motor(df):
     """Comparação entre as versões do motor, só quando os dados exibidos têm mais de uma."""
-    estilo.secao("Versões do motor de regras", "settings")
+    estilo.secao("Versões das Regras Automatizadas", "settings")
     with estilo.cartao("versoes"):
         st.dataframe(dominio.resumo_por_versao(df), hide_index=True, width="stretch")
-    mostrar(graficos.conformidade_por_versao(df), "Sem vereditos do motor para comparar versões.", "grafico-versoes", icone="stacked_bar_chart")
+    mostrar(graficos.conformidade_por_versao(df), "Sem vereditos das Regras Automatizadas para comparar versões.", "grafico-versoes", icone="stacked_bar_chart")
 
 
 def painel(df, varias_diretrizes):
@@ -191,11 +191,11 @@ def painel(df, varias_diretrizes):
 
     if varias_diretrizes:
         estilo.secao("Comparativo entre diretrizes", "stacked_bar_chart")
-        mostrar(graficos.conformidade_por_diretriz(df), "Sem vereditos do motor para comparar diretrizes.",
+        mostrar(graficos.conformidade_por_diretriz(df), "Sem vereditos das Regras Automatizadas para comparar diretrizes.",
                 "diretrizes", icone="stacked_bar_chart")
 
-    estilo.secao("Parecer do motor e do auditor", "compare", "Como cada um classificou os casos")
-    mostrar(graficos.parecer_motor_auditor(df), "Sem vereditos do motor nem pareceres do auditor.", "parecer",
+    estilo.secao("Parecer das Regras Automatizadas e do auditor", "compare", "Como cada um classificou os casos")
+    mostrar(graficos.parecer_motor_auditor(df), "Sem vereditos das Regras Automatizadas nem pareceres do auditor.", "parecer",
             icone="stacked_bar_chart")
 
     estilo.secao("Convergência e divergência", "compare_arrows")
@@ -208,8 +208,8 @@ def painel(df, varias_diretrizes):
     estilo.secao("Motivos de não conformidade", "report")
     esquerda, direita = st.columns(2)
     with esquerda:
-        mostrar(graficos.motivos_motor(df), "Sem não conformidades do motor.", "motivos-motor",
-                "Motor de regras", "smart_toy")
+        mostrar(graficos.motivos_motor(df), "Sem não conformidades das Regras Automatizadas.", "motivos-motor",
+                "Regras Automatizadas", "smart_toy")
     with direita:
         mostrar(graficos.motivos_auditor(df), "Sem não conformidades do auditor.", "motivos-auditor",
                 "Auditor", "clinical_notes")
@@ -247,9 +247,9 @@ def seletor_de_versao(versoes, diretrizes):
     if len(versoes) < 2:
         return versoes
     return st.segmented_control(
-        ":material/tune: Versão do motor", versoes, selection_mode="multi", default=versoes, format_func=dominio.nome_versao,
+        ":material/tune: Versão das Regras Automatizadas", versoes, selection_mode="multi", default=versoes, format_func=dominio.nome_versao,
         key=f"versoes_{'_'.join(map(str, diretrizes))}_{'_'.join(map(str, versoes))}",
-        help="Clique para mostrar ou esconder os registros de cada versão do motor de regras.")
+        help="Clique para mostrar ou esconder os registros de cada versão das Regras Automatizadas.")
 
 
 def painel_de_auditoria():
@@ -275,7 +275,7 @@ def painel_de_auditoria():
     versoes_escolhidas = seletor_de_versao(versoes, diretrizes)
     if len(versoes) > 1:
         if not versoes_escolhidas:
-            st.warning("Selecione ao menos uma versão do motor.")
+            st.warning("Selecione ao menos uma versão das Regras Automatizadas.")
             return
         selecionado = dominio.aplicar_filtros(selecionado, {"versoes": versoes_escolhidas})
 
@@ -285,7 +285,7 @@ def painel_de_auditoria():
         return
     versoes = dominio.versoes(filtrado)
     if len(versoes) > 1:
-        st.info("Estes registros foram avaliados por mais de uma versão do motor: "
+        st.info("Estes registros foram avaliados por mais de uma versão das Regras Automatizadas: "
                 + " · ".join(f"**{dominio.nome_versao(v)}**" for v in versoes)
                 + ". A comparação está logo abaixo das métricas e a versão aparece em cada registro.", icon=":material/tune:")
     painel(filtrado, len(diretrizes) > 1)

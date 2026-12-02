@@ -159,7 +159,7 @@ def medidores(partes, totais, titulo, cor=estilo.AZUL):
 def parecer_motor_auditor(df):
     """Distribuição dos vereditos do motor e do auditor, uma barra 100% para cada, para comparar lado a lado."""
     tabela = pd.DataFrame({
-        "Motor de regras": df["_IA"].value_counts().reindex(CLASSES, fill_value=0),
+        "Regras Automatizadas": df["_IA"].value_counts().reindex(CLASSES, fill_value=0),
         "Auditor": df["_AUDITOR"].value_counts().reindex(CLASSES, fill_value=0),
     }).T
     return empilhadas_100(tabela, "Distribuição dos vereditos", CORES_CLASSE, altura_linha=64)
@@ -172,7 +172,7 @@ def convergencia_por_classe(resumo):
 def motivos_divergencia(df):
     base = comparaveis(df)
     divergentes = base[base["_IA"] != base["_AUDITOR"]]
-    return barras_ranqueadas(divergentes["_MOTIVO"].value_counts(), "Divergência: motivo do motor")
+    return barras_ranqueadas(divergentes["_MOTIVO"].value_counts(), "Divergência: motivo das Regras Automatizadas")
 
 
 def motivos_motor(df):
@@ -187,13 +187,13 @@ def motivos_auditor(df):
 def conformidade_por_diretriz(df):
     avaliados = df[df["_IA"] != NAO_AVALIADO]
     tabela = pd.crosstab(avaliados[COL_DIRETRIZ], avaliados["_IA"]).reindex(columns=CLASSES, fill_value=0)
-    return empilhadas_100(tabela, "Veredito do motor por diretriz", CORES_CLASSE)
+    return empilhadas_100(tabela, "Veredito das Regras Automatizadas por diretriz", CORES_CLASSE)
 
 
 def conformidade_por_versao(df):
     avaliados = df[df["_IA"] != NAO_AVALIADO]
     tabela = pd.crosstab(avaliados[COL_NOME_VERSAO], avaliados["_IA"]).reindex(columns=CLASSES, fill_value=0)
-    return empilhadas_100(tabela, "Veredito por versão do motor", CORES_CLASSE)
+    return empilhadas_100(tabela, "Veredito por versão das Regras Automatizadas", CORES_CLASSE)
 
 
 def conformidade_por_unidade(df):
@@ -201,7 +201,7 @@ def conformidade_por_unidade(df):
         return None
     avaliados = df[(df["_IA"] != NAO_AVALIADO) & df[COL_UNIDADE].notna()]
     tabela = pd.crosstab(avaliados[COL_UNIDADE], avaliados["_IA"]).reindex(columns=CLASSES, fill_value=0)
-    return empilhadas_100(tabela, "Veredito do motor por tipo de unidade", CORES_CLASSE)
+    return empilhadas_100(tabela, "Veredito das Regras Automatizadas por tipo de unidade", CORES_CLASSE)
 
 
 def sepse_por_unidade(df):

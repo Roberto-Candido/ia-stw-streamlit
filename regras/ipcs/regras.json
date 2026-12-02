@@ -1,8 +1,8 @@
 {
   "_diretriz": "MANUAL NOVO (IPCS) — Infecção primária de corrente sanguínea relacionada a cateter venoso central (HB/IGESDF), seção 5.6",
-  "_observacao": "Vancomicina (15-20 mg/kg 12/12h) e daptomicina (8-12 mg/kg/dia) têm dose por peso e ajuste por função renal/nível sérico: o motor valida apenas a presença. Piperacilina/tazobactam, cefepima e meropenem têm dose e intervalo validados. Amicacina (5.6.3) é opcional e não é exigida.",
+  "_observacao": "Vancomicina (15-20 mg/kg 12/12h) e daptomicina (8-12 mg/kg/dia) têm dose por peso e ajuste por função renal/nível sérico: as Regras Automatizadas validam apenas a presença. Piperacilina/tazobactam, cefepima e meropenem têm dose e intervalo validados. Amicacina (5.6.3) é opcional e não é exigida.",
   "_duracao_por_agente": {
-    "_observacao": "Fluxograma da seção 5.6 (IPCS em cateter de curta permanência). Informativo: a duração depende do agente isolado e não é validada pelo motor.",
+    "_observacao": "Fluxograma da seção 5.6 (IPCS em cateter de curta permanência). Informativo: a duração depende do agente isolado e não é validada pelas Regras Automatizadas.",
     "COMPLICADA (tromboflebite supurativa, endocardite, osteomielite)": "remover cateter; 4-6 semanas (6-8 semanas se osteomielite em adultos)",
     "ESTAFILOCOCO COAGULASE NEGATIVO": "remover cateter; 5-7 dias (se mantiver o cateter: lock terapia + sistêmico por 10-14 dias)",
     "STAPHYLOCOCCUS AUREUS": "remover cateter; >= 14 dias",

@@ -384,7 +384,7 @@ def aplicar():
 
 # ─── Blocos de layout ─────────────────────────────────────────────────────────
 
-def cabecalho(titulo, subtitulo="", icone_nome="monitoring", sobre="CCIH · Clarity", chips=()):
+def cabecalho(titulo, subtitulo="", icone_nome="monitoring", sobre="CCIH · SENTINELA", chips=()):
     """Faixa de abertura da página. `chips`: pares (ícone, texto)."""
     pilulas = "".join(f"<span class='chip'>{icone(i)}{escape(str(t))}</span>" for i, t in chips)
     st.html(f"""
@@ -452,15 +452,15 @@ def usuario_lateral(nome):
 def hero_login():
     st.html(f"""
     <div class="login-hero">
-      <div class="marca"><img src="data:image/png;base64,{logo_base64()}" alt="Clarity"><span>CLARITY</span></div>
+      <div class="marca"><img src="data:image/png;base64,{logo_base64()}" alt="SENTINELA"><span>SENTINELA</span></div>
       <div class="meio">
         <div class="sobre">CCIH · Auditoria</div>
         <h1>Auditoria inteligente de antimicrobianos</h1>
-        <p>Prescrições avaliadas por um motor de regras baseado nas diretrizes da CCIH,
+        <p>Prescrições avaliadas por Regras Automatizadas baseadas nas diretrizes da CCIH,
            lado a lado com o parecer do auditor.</p>
         <ul>
-          <li>{icone('rule')}Motor de regras por diretriz clínica</li>
-          <li>{icone('compare_arrows')}Convergência entre motor e auditor</li>
+          <li>{icone('rule')}Regras Automatizadas por diretriz clínica</li>
+          <li>{icone('compare_arrows')}Convergência entre Regras Automatizadas e auditor</li>
           <li>{icone('stethoscope')}Avaliação de prescrições em tempo real</li>
         </ul>
       </div>

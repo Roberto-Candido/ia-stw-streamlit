@@ -444,7 +444,7 @@
                   "values": {
                     "true": {
                       "_secao_diretriz": "5.3 — pielonefrite sem disfunção orgânica, comunitário com fator de risco para MDR/ITU complicada",
-                      "_observacao": "Leitura do ia-stw: o manual escolhe o esquema pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR. Os dois esquemas são aceitos como conformes.",
+                      "_observacao": "Leitura das Regras Automatizadas: o manual escolhe o esquema pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR. Os dois esquemas são aceitos como conformes.",
                       "_duracao": "Ceftriaxona 7 a 10 dias",
                       "tratamento_proposto": {
                         "any_one_of_required_medicines": [
@@ -486,7 +486,7 @@
                       "values": {
                         "true": {
                           "_secao_diretriz": "5.3 — pielonefrite sem disfunção orgânica, comunitário com fator de risco para MDR/ITU complicada",
-                          "_observacao": "Leitura do ia-stw: o manual escolhe o esquema pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR. Os dois esquemas são aceitos como conformes.",
+                          "_observacao": "Leitura das Regras Automatizadas: o manual escolhe o esquema pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR. Os dois esquemas são aceitos como conformes.",
                           "_duracao": "Ceftriaxona 7 a 10 dias",
                           "tratamento_proposto": {
                             "any_one_of_required_medicines": [
@@ -528,7 +528,7 @@
                           "values": {
                             "true": {
                               "_secao_diretriz": "5.3 — pielonefrite sem disfunção orgânica, comunitário com fator de risco para MDR/ITU complicada",
-                              "_observacao": "Leitura do ia-stw: o manual escolhe o esquema pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR. Os dois esquemas são aceitos como conformes.",
+                              "_observacao": "Leitura das Regras Automatizadas: o manual escolhe o esquema pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR. Os dois esquemas são aceitos como conformes.",
                               "_duracao": "Ceftriaxona 7 a 10 dias",
                               "tratamento_proposto": {
                                 "any_one_of_required_medicines": [
@@ -570,7 +570,7 @@
                               "values": {
                                 "true": {
                                   "_secao_diretriz": "5.3 — pielonefrite sem disfunção orgânica, comunitário com fator de risco para MDR/ITU complicada",
-                                  "_observacao": "Leitura do ia-stw: o manual escolhe o esquema pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR. Os dois esquemas são aceitos como conformes.",
+                                  "_observacao": "Leitura das Regras Automatizadas: o manual escolhe o esquema pela origem (comunitário = Ceftriaxona), mas lista esses fatores como risco para MDR. Os dois esquemas são aceitos como conformes.",
                                   "_duracao": "Ceftriaxona 7 a 10 dias",
                                   "tratamento_proposto": {
                                     "any_one_of_required_medicines": [

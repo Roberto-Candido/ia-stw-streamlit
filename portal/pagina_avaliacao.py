@@ -28,12 +28,12 @@ FREQUENCIAS = ("4 horas", "6 horas", "8 horas", "12 horas", "24 horas", "48 hora
 VIAS = ("EV - ENDOVENOSA", "VO - ORAL", "IM - INTRAMUSCULAR", "SNE - SONDA NASOENTERICA")
 ROTULO_POSOLOGIA = {"dose_em_g": "Dose", "frequência": "Frequência", "duração": "Duração", "via": "Via"}
 SIM, NAO = "Sim", "Não"
-MENSAGEM_SEM_REGRA = "As regras desta versão do motor não cobrem este quadro clínico."
+MENSAGEM_SEM_REGRA = "Esta versão das Regras Automatizadas não cobre este quadro clínico."
 ICONE_STATUS = {avaliacao.CONFORME: "verified", avaliacao.PARCIALMENTE_CONFORME: "error",
                 avaliacao.NAO_CONFORME: "dangerous", avaliacao.AVALIACAO_MEDICA: "stethoscope"}
 DESCRICAO_VERSAO = {
     VERSAO_MOTOR: "Avalia a escolha do antibiótico e, quando a diretriz define, dose, frequência, duração e via.",
-    VERSAO_LEGADO: "Regras de ITU do motor legado. Avalia só a escolha do antibiótico, sem posologia.",
+    VERSAO_LEGADO: "Regras Automatizadas legado de ITU. Avalia só a escolha do antibiótico, sem posologia.",
 }
 
 
@@ -46,7 +46,7 @@ def versoes_disponiveis(diretriz, ambiente=None):
 
 
 def mostrar():
-    estilo.cabecalho("Avaliar prescrição", "Informe a prescrição e o quadro clínico e veja o veredito do motor.",
+    estilo.cabecalho("Avaliar prescrição", "Informe a prescrição e o quadro clínico e veja o veredito das Regras Automatizadas.",
                      "stethoscope", chips=(("lock", "Nada é gravado"),))
     st.caption(":material/shield: Os dados digitados **não são gravados**. Não informe nome nem documentos do paciente.")
     diretriz = st.selectbox(":material/menu_book: Diretriz", DIRETRIZES, format_func=lambda d: d.nome, key="aval_diretriz")
@@ -62,7 +62,7 @@ def _seletor_de_versao(diretriz):
     versoes = versoes_disponiveis(diretriz)
     if len(versoes) == 1:
         return versoes[0]
-    versao = st.segmented_control(":material/tune: Versão do motor", versoes, default=VERSAO_MOTOR, format_func=nome_versao,
+    versao = st.segmented_control(":material/tune: Versão das Regras Automatizadas", versoes, default=VERSAO_MOTOR, format_func=nome_versao,
                                   key=f"aval_versao_{diretriz.chave}") or VERSAO_MOTOR
     st.caption(DESCRICAO_VERSAO[versao])
     return versao
@@ -137,7 +137,7 @@ def _avaliar_no_legado():
     estilo.etapa(1, "Prescrição")
     nomes = _antibioticos(simulador_legado.antibioticos_sugeridos(), _antibioticos_de_todas_as_diretrizes(),
                           f"{prefixo}_antibioticos")
-    st.caption("O motor legado avalia só a escolha do antibiótico, sem posologia.")
+    st.caption("As Regras Automatizadas legado avaliam só a escolha do antibiótico, sem posologia.")
     if not _prescricao_completa(nomes, {}):
         return
 
@@ -259,5 +259,5 @@ def _resultado(resultado, mensagens):
 
 
 def _dados_enviados(dados):
-    with st.expander("Dados enviados ao motor", icon=":material/data_object:"):
+    with st.expander("Dados enviados às Regras Automatizadas", icon=":material/data_object:"):
         st.code(json.dumps(dados, ensure_ascii=False, indent=2), language="json")
